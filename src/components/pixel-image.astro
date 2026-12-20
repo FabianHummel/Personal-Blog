@@ -1,0 +1,64 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'img'> {
+  src: string;
+  darkSrc?: string;
+  alt: string;
+  w: number;
+  h: number;
+  scale?: number;
+}
+
+const {
+  src,
+  darkSrc,
+  alt,
+  w,
+  h,
+  scale = 1,
+  class: className,
+  style,
+  ...other
+} = Astro.props;
+
+const computedWidth = `${w * scale}px`;
+const computedHeight = `${h * scale}px`;
+
+const pixelStyles = {
+  minWidth: computedWidth,
+  minHeight: computedHeight,
+  width: computedWidth,
+  height: computedHeight,
+};
+---
+
+<img
+  src={src}
+  alt={alt}
+  draggable="false"
+  class:list={['pixel-img', { 'light-only': Boolean(darkSrc) }, className]}
+  style={[pixelStyles, style]}
+  {...other}
+/>
+
+{
+  darkSrc && (
+    <img
+      src={darkSrc}
+      alt={alt}
+      draggable="false"
+      class:list={['pixel-img dark-only', className]}
+      style={[pixelStyles, style]}
+      {...other}
+    />
+  )
+}
+
+<style>
+  .pixel-img {
+    aspect-ratio: 1 / 1;
+    image-rendering: pixelated;
+    display: block;
+  }
+</style>

@@ -1,0 +1,62 @@
+:root {
+    color-scheme: light dark;
+
+    --white: light-dark(rgb(245, 245, 245), rgb(20, 20, 20));
+    --gray: light-dark(rgb(235, 235, 235), rgb(40, 40, 40));
+    --black: light-dark(rgb(40, 40, 40), rgb(205, 205, 205));
+}
+
+html:has(#theme-toggle:checked) {
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:has(#theme-toggle:checked) {
+        color-scheme: light;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+}
+
+body {
+    background: var(--white);
+}
+
+/* Default: System is Light */
+.dark-only {
+    display: none;
+}
+
+/* System is Light + Checkbox checked -> Dark Mode */
+html:has(#theme-toggle:checked) .light-only {
+    display: none;
+}
+
+html:has(#theme-toggle:checked) .dark-only {
+    display: revert;
+}
+
+/* System is Dark */
+@media (prefers-color-scheme: dark) {
+    .light-only {
+        display: none;
+    }
+
+    .dark-only {
+        display: revert;
+    }
+
+    /* System is Dark + Checkbox checked -> Light Mode */
+    html:has(#theme-toggle:checked) .light-only {
+        display: revert;
+    }
+
+    html:has(#theme-toggle:checked) .dark-only {
+        display: none;
+    }
+}

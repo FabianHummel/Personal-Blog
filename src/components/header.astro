@@ -1,0 +1,113 @@
+---
+import Logo from './logo.astro';
+import PixelImage from './pixel-image.astro';
+---
+
+<header>
+  <a href="/" class="logo-link" aria-label="Home">
+    <Logo />
+  </a>
+
+  <h1 class="site-title">~ Fabian Hummel ~</h1>
+
+  <nav class="nav-links">
+    <a href="/book">
+      <PixelImage src="/img/Book.png" darkSrc="/img/Book Dark.png" w={12} h={12} scale={3} alt="Book" />
+    </a>
+    <a href="/projects">
+      <PixelImage src="/img/Projects.png" darkSrc="/img/Projects Dark.png" w={12} h={12} scale={3} alt="Projects" />
+    </a>
+    <a href="/gallery">
+      <PixelImage src="/img/Gallery.png" darkSrc="/img/Gallery Dark.png" w={12} h={12} scale={3} alt="Gallery" />
+    </a>
+    <a href="/music">
+      <PixelImage src="/img/Music.png" darkSrc="/img/Music Dark.png" w={12} h={12} scale={3} alt="Music" />
+    </a>
+    <a href="https://github.com/FabianHummel">
+      <PixelImage src="/img/GitHub.png" darkSrc="/img/GitHub Dark.png" w={12} h={12} scale={3} alt="GitHub" />
+    </a>
+
+
+    <label class="theme-switch">
+      <input type="checkbox" id="theme-toggle" />
+      <PixelImage src="img/Moon.png" w={12} h={12} scale={3} alt="Toggle Theme" />
+    </label>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    height: var(--navbar-height);
+    padding-inline: 1.25rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr;
+    place-items: center;
+    background-color: var(--nav-bg);
+    border-bottom: 2px solid var(--nav-border);
+    transition: border-bottom-width 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .logo-link {
+    width: 100%;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    fill: var(--logo-fill);
+  }
+
+  .site-title {
+    display: none;
+    margin: 0;
+    font-family: var(--font-main, system-ui, sans-serif);
+    font-size: 1.125rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .theme-switch {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+
+  /* sm: 640px */
+  @media (min-width: 640px) {
+    #navbar {
+      padding-inline: 2.5rem;
+    }
+
+    .logo-link {
+      height: 7rem;
+    }
+
+    .nav-links {
+      gap: 1.75rem;
+    }
+  }
+
+  /* lg: 1024px */
+  @media (min-width: 1024px) {
+    #navbar {
+      grid-template-columns: 0.5fr 1fr 0.5fr;
+    }
+
+    .site-title {
+      display: block;
+    }
+  }
+</style>
