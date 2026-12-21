@@ -1,3 +1,7 @@
+---
+import TypedText from '../shared/typed-text.astro';
+---
+
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-background" aria-hidden="true">
     <div class="background-scene background-scene--4"></div>
@@ -6,8 +10,12 @@
     <canvas class="background-canvas"></canvas>
   </div>
 
-  <h1 id="hero-title" class="hero-title hero-title--primary">Hello visitor!</h1>
-  <h1 class="hero-title hero-title--secondary">This is my blog</h1>
+  <h1 id="hero-title" class="hero-title hero-title--primary">
+    <TypedText text="Hello visitor!" />
+  </h1>
+  <h1 class="hero-title hero-title--secondary">
+    <TypedText text="This is my blog" offset={1.5} />
+  </h1>
   <div class="hero-spacer"></div>
   <h1 class="hero-prompt hero-prompt--first">Scroll down to learn</h1>
   <h1 class="hero-prompt">more about me!</h1>

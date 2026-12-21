@@ -5,6 +5,19 @@ import Hero from '../components/home/hero.astro';
 import ImageWithText from '../components/home/image-with-text.astro';
 import MoreAbout from '../components/home/more-about.astro';
 import '../styles/index.css';
+
+const todayParts = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Europe/Vienna',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+}).formatToParts(new Date());
+const datePart = (name: 'year' | 'month' | 'day') =>
+  Number(todayParts.find((part) => part.type === name)?.value);
+const todayYear = datePart('year');
+const todayMonth = datePart('month');
+const todayDay = datePart('day');
+const age = todayYear - 2006 - Number(todayMonth < 8 || (todayMonth === 8 && todayDay < 21));
 ---
 
 <Main>
@@ -12,7 +25,7 @@ import '../styles/index.css';
     <Hero />
 
     <Chapter id="about-me" title="> About me" decoration="about">
-      <p>Hi there! I am Fabian, a silly 20 year old <svg class="austria-flag" viewBox="0 0 27 18" role="img" aria-label="Austrian flag"><rect width="27" height="18" fill="#c8102e" /><rect y="6" width="27" height="6" fill="#fff" /></svg> Austrian engineer that tries to experiment with many different things in his life - mostly with <a href="/projects">software</a> - but occasionally even <a href="/music">music</a>, <a href="/gallery">arts</a> and <a href="/book/fursuit-making.md">crafts</a>. On other days I may also be something inbetween a fox, wolf and hyena, so watch out - I can bite! (just kidding :3 )</p>
+      <p>Hi there! I am Fabian, a silly {age} year old <svg class="austria-flag" viewBox="0 0 27 18" role="img" aria-label="Austrian flag"><rect width="27" height="18" fill="#c8102e" /><rect y="6" width="27" height="6" fill="#fff" /></svg> Austrian engineer that tries to experiment with many different things in his life - mostly with <a href="/projects">software</a> - but occasionally even <a href="/music">music</a>, <a href="/gallery">arts</a> and <a href="/book/fursuit-making.md">crafts</a>. On other days I may also be something inbetween a fox, wolf and hyena, so watch out - I can bite! (just kidding :3 )</p>
       <p>Since 4th grade primary school I started making small games in the Unity engine <i>(of which I haven't finished a single one, but more about that <a href="/book/unity-games.md">here</a>...)</i>. Later I professionally learnt computer science at a higher technical highschool (HTL) and am currently employed as a fulltime software engineer.</p>
       <p>Making silly mobile games was a lot of fun though and I realised this is exactly what I want to do in the future, so I decided to continue school at a technical school (HTL).</p>
       <ImageWithText slot="graphic" image="/img/home/Bumble.jpg" alt="A cute drawing of Fabian as a furry character">

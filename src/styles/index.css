@@ -156,12 +156,9 @@ html {
     z-index: 1;
     width: fit-content;
     max-width: 100%;
-    overflow: hidden;
     padding-right: 1rem;
     background: var(--white);
     white-space: nowrap;
-    clip-path: inset(0 100% 0 0);
-    animation: type-reveal 1.15s steps(15, end) 0.2s forwards;
 }
 
 .hero-title--primary {
@@ -173,7 +170,6 @@ html {
     margin-top: -1px;
     font-size: 1.5rem !important;
     line-height: 1.333333;
-    animation-delay: 1.7s;
 }
 
 .hero-spacer {
@@ -231,6 +227,7 @@ html {
     gap: 2.5rem;
     margin-top: 4rem;
     padding: 2.5rem 1.5rem;
+    scroll-margin-top: var(--navbar-height);
 }
 
 .chapter-heading {
@@ -415,12 +412,6 @@ html:has(#theme-toggle:checked) .dark-only {
     display: block;
 }
 
-@keyframes type-reveal {
-    to {
-        clip-path: inset(0 0 0 0);
-    }
-}
-
 @keyframes push {
 
     0%,
@@ -455,6 +446,7 @@ html:has(#theme-toggle:checked) .dark-only {
         --idle-offset-x: -1.5px;
         --idle-offset-y: -1.5px;
     }
+
     to {
         --idle-offset-x: 1.5px;
         --idle-offset-y: 1.5px;
@@ -466,6 +458,7 @@ html:has(#theme-toggle:checked) .dark-only {
         translate: 0 0;
         --parallax-offset: 0px;
     }
+
     to {
         translate: 0 100%;
         --parallax-offset: 100px;
@@ -570,34 +563,34 @@ html:has(#theme-toggle:checked) .dark-only {
 }
 
 @media (min-width: 768px) {
-  .hero {
-    padding-left: 6rem;
-  }
+    .hero {
+        padding-left: 6rem;
+    }
 
-  .chapter {
-    grid-template-columns: auto 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 5rem;
-    row-gap: 0;
-    padding-inline: 3rem;
-  }
+    .chapter {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 5rem;
+        row-gap: 0;
+        padding-inline: 3rem;
+    }
 
-  .chapter--flipped {
-    grid-template-columns: 1fr auto;
-  }
+    .chapter--flipped {
+        grid-template-columns: 1fr auto;
+    }
 
-  .chapter--flipped .chapter-heading,
-  .chapter--flipped .chapter-copy {
-    grid-column: 2;
-  }
+    .chapter--flipped .chapter-heading,
+    .chapter--flipped .chapter-copy {
+        grid-column: 2;
+    }
 
-  .chapter-graphic {
-    grid-row: 2;
-  }
+    .chapter-graphic {
+        grid-row: 2;
+    }
 
-  .chapter--flipped .chapter-graphic {
-    grid-column: 1;
-  }
+    .chapter--flipped .chapter-graphic {
+        grid-column: 1;
+    }
 
     .chapter-graphic {
         flex-direction: column;
@@ -924,11 +917,6 @@ html:has(#theme-toggle:checked) .dark-only {
     .background-scene--3,
     .background-scene--2 {
         opacity: 0;
-    }
-
-    .hero-title {
-        clip-path: none;
-        animation: none;
     }
 
     .hero-scroll-button,

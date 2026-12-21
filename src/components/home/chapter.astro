@@ -1,4 +1,6 @@
 ---
+import TypedText from '../shared/typed-text.astro';
+
 type DecorationName = 'about' | 'school' | 'employment';
 
 interface Props {
@@ -46,7 +48,9 @@ const ornament = decorations[decoration];
 
 <section class:list={['chapter', { 'chapter--flipped': flipped }]} id={id} aria-labelledby={`${id}-title`}>
   <div class="chapter-heading">
-    <h2 id={`${id}-title`} class="chapter-title">{title}</h2>
+    <h2 id={`${id}-title`} class="chapter-title">
+      <TypedText text={title} onIntersect />
+    </h2>
   </div>
   <div class="chapter-copy">
     <slot />

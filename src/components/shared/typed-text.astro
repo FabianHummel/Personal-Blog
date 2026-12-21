@@ -1,0 +1,56 @@
+---
+interface Props {
+  text: string;
+  delay?: number;
+  offset?: number;
+  onIntersect?: boolean;
+}
+
+const { text, delay = 50, offset = 0, onIntersect = false } = Astro.props;
+const characters = Array.from(text);
+---
+
+<span class:list={['typed-text', { 'typed-text--on-intersect': onIntersect }]}>
+  {characters.map((character, index) => (
+    <span
+      class="typed-character"
+      style={`--typing-delay: ${offset * 1000 + (index + 1) * delay}ms; --typing-range-start: ${(index / characters.length) * 100}%; --typing-range-end: ${((index + 1) / characters.length) * 100}%`}
+    >{character}</span>
+  ))}
+</span>
+
+<style>
+  .typed-character {
+    color: var(--light);
+    animation: type-character 1ms steps(1, end) forwards;
+    animation-delay: var(--typing-delay);
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .typed-text--on-intersect {
+      display: inline-block;
+      view-timeline-name: --typed-text-view;
+      view-timeline-axis: block;
+    }
+
+    .typed-text--on-intersect .typed-character {
+      animation-delay: 0ms;
+      animation-timeline: --typed-text-view;
+      animation-range-start: entry var(--typing-range-start);
+      animation-range-end: entry var(--typing-range-end);
+    }
+  }
+
+  @keyframes type-character {
+    to {
+      color: var(--black);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typed-character {
+      color: var(--black);
+      animation: none;
+    }
+  }
+</style>
