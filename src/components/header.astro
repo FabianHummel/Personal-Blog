@@ -95,10 +95,18 @@ import PixelImage from './pixel-image.astro';
     gap: 1rem;
   }
 
+  .nav-links > a {
+    display: flex;
+    align-items: center;
+    line-height: 0;
+  }
+
   .theme-switch {
+    position: relative;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    line-height: 0;
   }
 
   .theme-switch input {
@@ -114,7 +122,7 @@ import PixelImage from './pixel-image.astro';
   }
 
   .theme-icons {
-    display: inline-flex;
+    display: flex;
     align-items: center;
   }
 

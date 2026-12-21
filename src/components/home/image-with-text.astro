@@ -1,0 +1,26 @@
+---
+interface Props {
+  image: string;
+  alt: string;
+}
+
+const { image, alt } = Astro.props;
+---
+
+<figure class="chapter-graphic">
+  <div class="portrait-frame">
+    <svg class="portrait-border" viewBox="0 0 256 256" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="128" cy="128" r="128" />
+    </svg>
+    <img src={image} alt={alt} />
+  </div>
+  <figcaption>
+    <span class="caption-arrow" aria-hidden="true">
+      <svg viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
+      </svg>
+    </span>
+    <br />
+    <slot />
+  </figcaption>
+</figure>

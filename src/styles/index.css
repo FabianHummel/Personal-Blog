@@ -10,6 +10,29 @@
     initial-value: 0px;
 }
 
+@property --idle-offset-x {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --idle-offset-y {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --parallax-offset {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+html {
+    scroll-timeline: --parallax block;
+    timeline-scope: --parallax;
+}
+
 #home-page {
     color: var(--black);
     font-family: spectral, Georgia, serif;
@@ -60,7 +83,36 @@
     overflow: hidden;
     transform: scale(1.1);
     mask-image: linear-gradient(to top, transparent 10%, rgb(0 0 0 / 10%) 40%, #000 60%);
+    transition: --offset-x 0.1s ease, --offset-y 0.1s ease;
     pointer-events: none;
+}
+
+.background-canvas {
+    --bg-x: 80%;
+    --bg-y: 0%;
+    --bg-size: 110%;
+    --tile-size: 100;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.hero-background.has-webgl .background-scene {
+    visibility: hidden;
+}
+
+.hero-background.has-webgl .background-canvas {
+    opacity: 1;
+}
+
+@supports (animation-timeline: scroll()) {
+    .hero-background {
+        animation: parallax linear both;
+        animation-timeline: --parallax;
+    }
 }
 
 .background-scene {
@@ -69,8 +121,8 @@
     background-repeat: no-repeat;
     background-size: var(--bg-size, 110%) auto;
     background-position:
-        calc(var(--bg-x, 80%) - var(--offset-x, 0px)) calc(var(--bg-y, 0%) - var(--offset-y, 0px)),
-        calc(var(--bg-x, 80%) + var(--offset-x, 0px)) calc(var(--bg-y, 0%) + var(--offset-y, 0px));
+        calc(var(--bg-x, 80%) + var(--offset-x, 0px) + var(--idle-offset-x, 0px)) calc(var(--bg-y, 0%) + var(--offset-y, 0px) + var(--idle-offset-y, 0px) + var(--parallax-offset, 0px)),
+        calc(var(--bg-x, 80%) - var(--offset-x, 0px) - var(--idle-offset-x, 0px)) calc(var(--bg-y, 0%) - var(--offset-y, 0px) - var(--idle-offset-y, 0px));
     opacity: 0;
     animation: background-scene-cycle 30s linear infinite, background-drift 8s ease-in-out infinite alternate;
 }
@@ -400,13 +452,23 @@ html:has(#theme-toggle:checked) .dark-only {
 
 @keyframes background-drift {
     from {
-        --offset-x: -5px;
-        --offset-y: -5px;
+        --idle-offset-x: -1.5px;
+        --idle-offset-y: -1.5px;
     }
-
     to {
-        --offset-x: 5px;
-        --offset-y: 5px;
+        --idle-offset-x: 1.5px;
+        --idle-offset-y: 1.5px;
+    }
+}
+
+@keyframes parallax {
+    from {
+        translate: 0 0;
+        --parallax-offset: 0px;
+    }
+    to {
+        translate: 0 100%;
+        --parallax-offset: 100px;
     }
 }
 
@@ -597,6 +659,12 @@ html:has(#theme-toggle:checked) .dark-only {
         --bg-size: 40%;
     }
 
+    .background-canvas {
+        --bg-x: 65%;
+        --bg-y: 50%;
+        --bg-size: 40%;
+    }
+
     .decoration-label {
         position: absolute;
         left: 1.25rem;
@@ -760,6 +828,12 @@ html:has(#theme-toggle:checked) .dark-only {
         --bg-x: 150%;
         --bg-size: 90%;
     }
+
+    .background-canvas {
+        --bg-x: 100%;
+        --bg-y: 50%;
+        --bg-size: 70%;
+    }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -778,6 +852,11 @@ html:has(#theme-toggle:checked) .dark-only {
     .background-scene--2 {
         --bg-x: 80%;
         --bg-size: 60%;
+    }
+
+    .background-canvas {
+        --bg-x: 80%;
+        --bg-size: 50%;
     }
 }
 
@@ -820,9 +899,20 @@ html:has(#theme-toggle:checked) .dark-only {
         --bg-x: 100%;
         --bg-y: 20%;
     }
+
+    .background-canvas {
+        --bg-x: 80%;
+        --bg-y: 0%;
+        --bg-size: 110%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .hero-background {
+        animation: none;
+        translate: none;
+    }
+
     .background-scene {
         animation: none;
     }

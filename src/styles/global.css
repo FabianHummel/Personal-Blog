@@ -81,6 +81,81 @@ body {
     line-height: 1.55;
 }
 
+footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 2.5rem 2.5rem 12rem;
+    border-top: 2px solid var(--light);
+    background-image:
+        url('/img/footer/Foreground.png'),
+        url('/img/footer/Background.png');
+    background-position: center bottom, center bottom;
+    background-repeat: repeat-x, repeat-x;
+    background-size: auto 16rem, auto 16rem;
+    font-family: var(--font-main);
+    image-rendering: pixelated;
+    text-transform: lowercase;
+}
+
+.footer-credit {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.footer-logo {
+    height: 4rem;
+    fill: var(--black);
+}
+
+.footer-credit p {
+    line-height: 1;
+    text-align: center;
+}
+
+.footer-heart {
+    display: inline-block !important;
+    vertical-align: middle;
+}
+
+.footer-links {
+    width: 100%;
+    margin-top: 4rem;
+    border-collapse: collapse;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.footer-links th {
+    font-weight: normal;
+    line-height: 2;
+}
+
+.footer-links tbody {
+    line-height: 1;
+}
+
+.footer-links td {
+    transition: transform 0.1s steps(2, end);
+}
+
+.footer-links td:hover,
+.footer-links td:focus-within {
+    text-decoration: underline;
+}
+
+.footer-links a {
+    white-space: nowrap;
+}
+
+.footer-icon {
+    display: inline-block !important;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
 main {
     width: 100%;
     max-width: 93.75rem;
@@ -141,6 +216,31 @@ hr {
     li {
         text-align: left;
     }
+
+    footer {
+        grid-template-columns: minmax(0, 1fr) 25rem;
+        padding-top: 5rem;
+    }
+
+    .footer-credit {
+        justify-content: flex-start;
+    }
+
+    .footer-credit p {
+        text-align: left;
+    }
+
+    .footer-links {
+        margin-top: 0;
+        text-align: left;
+    }
+}
+
+@media (min-width: 1024px) {
+    footer {
+        grid-template-columns: minmax(0, 1fr) 30rem;
+        padding-inline: 5rem;
+    }
 }
 
 /* System is Light + Checkbox checked -> Dark Mode */
@@ -161,5 +261,25 @@ html:has(#theme-toggle:checked) .dark-only {
 
     html:has(#theme-toggle:checked) .dark-only {
         display: none;
+    }
+
+    footer {
+        background-image:
+            url('/img/footer/Foreground Dark.png'),
+            url('/img/footer/Background Dark.png');
+    }
+}
+
+html:has(#theme-toggle:checked) footer {
+    background-image:
+        url('/img/footer/Foreground Dark.png'),
+        url('/img/footer/Background Dark.png');
+}
+
+@media (prefers-color-scheme: dark) {
+    html:has(#theme-toggle:checked) footer {
+        background-image:
+            url('/img/footer/Foreground.png'),
+            url('/img/footer/Background.png');
     }
 }

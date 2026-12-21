@@ -1,158 +1,44 @@
 ---
 import Main from '../layouts/main.astro';
+import Chapter from '../components/home/chapter.astro';
+import Hero from '../components/home/hero.astro';
+import ImageWithText from '../components/home/image-with-text.astro';
+import MoreAbout from '../components/home/more-about.astro';
 import '../styles/index.css';
 ---
 
 <Main>
   <div id="home-page">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-background" aria-hidden="true">
-        <div class="background-scene background-scene--4"></div>
-        <div class="background-scene background-scene--3"></div>
-        <div class="background-scene background-scene--2"></div>
-      </div>
+    <Hero />
 
-      <h1 id="hero-title" class="hero-title hero-title--primary">Hello visitor!</h1>
-      <h1 class="hero-title hero-title--secondary">This is my blog</h1>
-      <div class="hero-spacer"></div>
-      <h1 class="hero-prompt hero-prompt--first">Scroll down to learn</h1>
-      <h1 class="hero-prompt">more about me!</h1>
-      <a class="hero-scroll-button" href="#about-me" aria-label="Scroll down">
-        <svg viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg">
-          <title>Scroll down...</title>
-          <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-        </svg>
-      </a>
+    <Chapter id="about-me" title="> About me" decoration="about">
+      <p>Hi there! I am Fabian, a silly 20 year old <svg class="austria-flag" viewBox="0 0 27 18" role="img" aria-label="Austrian flag"><rect width="27" height="18" fill="#c8102e" /><rect y="6" width="27" height="6" fill="#fff" /></svg> Austrian engineer that tries to experiment with many different things in his life - mostly with <a href="/projects">software</a> - but occasionally even <a href="/music">music</a>, <a href="/gallery">arts</a> and <a href="/book/fursuit-making.md">crafts</a>. On other days I may also be something inbetween a fox, wolf and hyena, so watch out - I can bite! (just kidding :3 )</p>
+      <p>Since 4th grade primary school I started making small games in the Unity engine <i>(of which I haven't finished a single one, but more about that <a href="/book/unity-games.md">here</a>...)</i>. Later I professionally learnt computer science at a higher technical highschool (HTL) and am currently employed as a fulltime software engineer.</p>
+      <p>Making silly mobile games was a lot of fun though and I realised this is exactly what I want to do in the future, so I decided to continue school at a technical school (HTL).</p>
+      <ImageWithText slot="graphic" image="/img/home/Bumble.jpg" alt="A cute drawing of Fabian as a furry character">
+        Look at me!!! Isn't this drawing by ★&nbsp;<a href="https://www.instagram.com/starryskira">Starry Skira</a>&nbsp;★ sooo cute?! ^<span class="eye-animation"></span>.0<span class="ear-animation"></span>
+      </ImageWithText>
+    </Chapter>
 
-      <div class="hero-decoration" aria-hidden="true">
-        <span class="decoration-label decoration-label--bottom">0.1 Welcome</span>
-        <span class="decoration-vertical decoration-vertical--hero"></span>
-        <svg class="decoration-dashed-line decoration-dashed-line--hero" width="4" height="100" viewBox="0 0 4 100">
-          <title>Line (design)</title>
-          <line x1="0" y1="0" x2="0" y2="100" stroke-width="8" stroke-dasharray="8 8" />
-        </svg>
-        <span class="decoration-circle decoration-circle--hero-top"></span>
-        <span class="decoration-circle decoration-circle--hero-bottom"></span>
-        <svg class="decoration-arrow decoration-arrow--hero" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg">
-          <title>Down-pointing arrow (design)</title>
-          <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-        </svg>
-      </div>
-    </section>
+    <Chapter id="school-life" title="> School life" decoration="school" flipped>
+      <p>I ended up going to HTL <img class="inline-logo light-only" src="/img/home/spengergasse-vector-logo.svg" alt="Spengergasse" /><img class="inline-logo dark-only" src="/img/home/spengergasse-vector-logo-dark.svg" alt="" />, located in Vienna's 5th district, Margareten.</p>
+      <p>Right from the start we were introduced to the basics of Java development. Because I already had experience with C# from making games, the first two years were very easy for me to follow. <i>(not that the rest was particularly hard to follow as well...)</i></p>
+      <p>Aside from the programming lessons, we were also teached relational databases, computer hardware, and web development as well! Read more upon that <a href="/book/about-me/(web)-design.md">here</a>!</p>
+      <p>After five years, in 2025, I eventually graduated with a Matura and was ready for the "real life".</p>
+      <ImageWithText slot="graphic" image="/img/home/HTL_Spengergasse_Eingang.jpg" alt="The entrance to HTL Spengergasse">
+        this is the HTL I was visiting from 2020-2025
+      </ImageWithText>
+    </Chapter>
 
-    <section class="chapter" id="about-me" aria-labelledby="about-title">
-      <div class="chapter-heading">
-        <h2 id="about-title" class="chapter-title">&gt; About me</h2>
-      </div>
-      <div class="chapter-copy">
-        <p>Hi there! I am Fabian, a silly 20 year old <svg class="austria-flag" viewBox="0 0 27 18" role="img" aria-label="Austrian flag"><rect width="27" height="18" fill="#c8102e" /><rect y="6" width="27" height="6" fill="#fff" /></svg> Austrian engineer that tries to experiment with many different things in his life - mostly with <a href="/projects">software</a> - but occasionally even <a href="/music">music</a>, <a href="/gallery">arts</a> and <a href="/book/fursuit-making.md">crafts</a>. On other days I may also be something inbetween a fox, wolf and hyena, so watch out - I can bite! (just kidding :3 )</p>
-        <p>Since 4th grade primary school I started making small games in the Unity engine <i>(of which I haven't finished a single one, but more about that <a href="/book/unity-games.md">here</a>...)</i>. Later I professionally learnt computer science at a higher technical highschool (HTL) and am currently employed as a fulltime software engineer.</p>
-        <p>Making silly mobile games was a lot of fun though and I realised this is exactly what I want to do in the future, so I decided to continue school at a technical school (HTL).</p>
-      </div>
-      <figure class="chapter-graphic">
-        <div class="portrait-frame">
-          <svg class="portrait-border" viewBox="0 0 256 256" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="128" cy="128" r="128" /></svg>
-          <img src="/img/home/Bumble.jpg" alt="A cute drawing of Fabian as a furry character" />
-        </div>
-        <figcaption><span class="caption-arrow" aria-hidden="true"><svg viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg"><polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" /></svg></span><br />Look at me!!! Isn't this drawing by ★&nbsp;<a href="https://www.instagram.com/starryskira">Starry Skira</a>&nbsp;★ sooo cute?! ^<span class="eye-animation"></span>.0<span class="ear-animation"></span></figcaption>
-      </figure>
-      <div class="chapter-decoration" aria-hidden="true">
-        <span class="decoration-label" style="top: 5rem">0.2 About me</span>
-        <span class="decoration-vertical"></span>
-        <span class="decoration-circle" style="top: 30%"></span>
-        <svg class="decoration-dashed-line" width="4" height="200" viewBox="0 0 4 200" style="top: 40%">
-          <title>Line (design)</title>
-          <line x1="0" y1="0" x2="0" y2="200" stroke-width="8" stroke-dasharray="8 8" />
-        </svg>
-        <svg class="decoration-arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" style="top: 80%">
-          <title>Down-pointing arrow (design)</title>
-          <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-        </svg>
-        <span class="decoration-circle" style="top: 0%"></span>
-        <span class="decoration-circle" style="top: 100%"></span>
-      </div>
-    </section>
+    <Chapter id="employment" title="> Employment" decoration="employment">
+      <p>During the summer holidays of my last two years at Spengergasse, I had the opportunity to complete an internship for two months at <img class="inline-logo inline-logo--rounded" src="/img/home/Erste Digital.png" alt="Erste Digital" /> (Erste Digital), the tech-division of Austria's biggest bank - <img class="inline-logo" src="/img/home/Erste Bank.png" alt="Erste Bank" /> Erste Bank.</p>
+      <p>I really liked it there - the location was very convenient (right next to the main train station), my colleagues were all super friendly and I could genuinely imagine myself working there for quite some time!</p>
+      <p>After finishing the matura I contacted my previous boss and he eventually got me a full-time position in a different department, which I am very grateful for, as it secured an essential part of my adulthood.</p>
+      <ImageWithText slot="graphic" image="/img/home/Erste_Campus_Vienna.jpg" alt="A view of the Erste Campus in Vienna">
+        a lovely view of the Erste-Campus!
+      </ImageWithText>
+    </Chapter>
 
-    <section class="chapter chapter--flipped" id="school-life" aria-labelledby="school-title">
-      <div class="chapter-heading">
-        <h2 id="school-title" class="chapter-title">&gt; School life</h2>
-      </div>
-      <div class="chapter-copy">
-        <p>I ended up going to HTL <img class="inline-logo light-only" src="/img/home/spengergasse-vector-logo.svg" alt="Spengergasse" /><img class="inline-logo dark-only" src="/img/home/spengergasse-vector-logo-dark.svg" alt="" />, located in Vienna's 5th district, Margareten.</p>
-        <p>Right from the start we were introduced to the basics of Java development. Because I already had experience with C# from making games, the first two years were very easy for me to follow. <i>(not that the rest was particularly hard to follow as well...)</i></p>
-        <p>Aside from the programming lessons, we were also teached relational databases, computer hardware, and web development as well! Read more upon that <a href="/book/about-me/(web)-design.md">here</a>!</p>
-        <p>After five years, in 2025, I eventually graduated with a Matura and was ready for the "real life".</p>
-      </div>
-      <figure class="chapter-graphic">
-        <div class="photo-frame">
-          <svg class="portrait-border" viewBox="0 0 256 256" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="128" cy="128" r="128" /></svg>
-          <img src="/img/home/HTL_Spengergasse_Eingang.jpg" alt="The entrance to HTL Spengergasse" />
-        </div>
-        <figcaption><span class="caption-arrow" aria-hidden="true"><svg viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg"><polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" /></svg></span><br />this is the HTL I was visiting from 2020-2025</figcaption>
-      </figure>
-      <div class="chapter-decoration" aria-hidden="true">
-        <span class="decoration-label" style="top: 5rem">0.3 School life</span>
-        <span class="decoration-vertical"></span>
-        <span class="decoration-circle" style="top: 60%"></span>
-        <svg class="decoration-dashed-line" width="4" height="150" viewBox="0 0 4 150" style="top: 70%">
-          <title>Line (design)</title>
-          <line x1="0" y1="0" x2="0" y2="150" stroke-width="8" stroke-dasharray="8 8" />
-        </svg>
-        <svg class="decoration-arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" style="top: 40%">
-          <title>Down-pointing arrow (design)</title>
-          <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-        </svg>
-        <span class="decoration-circle" style="top: 60%"></span>
-        <span class="decoration-circle" style="top: 0%"></span>
-        <span class="decoration-circle" style="top: 100%"></span>
-      </div>
-    </section>
-
-    <section class="chapter" id="employment" aria-labelledby="employment-title">
-      <div class="chapter-heading">
-        <h2 id="employment-title" class="chapter-title">&gt; Employment</h2>
-      </div>
-      <div class="chapter-copy">
-        <p>During the summer holidays of my last two years at Spengergasse, I had the opportunity to complete an internship for two months at <img class="inline-logo inline-logo--rounded" src="/img/home/Erste Digital.png" alt="Erste Digital" /> (Erste Digital), the tech-division of Austria's biggest bank - <img class="inline-logo" src="/img/home/Erste Bank.png" alt="Erste Bank" /> Erste Bank.</p>
-        <p>I really liked it there - the location was very convenient (right next to the main train station), my colleagues were all super friendly and I could genuinely imagine myself working there for quite some time!</p>
-        <p>After finishing the matura I contacted my previous boss and he eventually got me a full-time position in a different department, which I am very grateful for, as it secured an essential part of my adulthood.</p>
-      </div>
-      <figure class="chapter-graphic">
-        <div class="photo-frame">
-          <svg class="portrait-border" viewBox="0 0 256 256" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="128" cy="128" r="128" /></svg>
-          <img src="/img/home/Erste_Campus_Vienna.jpg" alt="A view of the Erste Campus in Vienna" />
-        </div>
-        <figcaption><span class="caption-arrow" aria-hidden="true"><svg viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg"><polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" /></svg></span><br />a lovely view of the Erste-Campus!</figcaption>
-      </figure>
-      <div class="chapter-decoration" aria-hidden="true">
-        <span class="decoration-label" style="top: 10rem">0.4 Employment</span>
-        <span class="decoration-vertical"></span>
-        <span class="decoration-circle" style="top: 60%"></span>
-        <svg class="decoration-dashed-line" width="4" height="120" viewBox="0 0 4 120" style="top: 70%">
-          <title>Line (design)</title>
-          <line x1="0" y1="0" x2="0" y2="120" stroke-width="8" stroke-dasharray="8 8" />
-        </svg>
-        <svg class="decoration-dashed-line" width="4" height="70" viewBox="0 0 4 70" style="top: 10%">
-          <title>Line (design)</title>
-          <line x1="0" y1="0" x2="0" y2="70" stroke-width="8" stroke-dasharray="8 8" />
-        </svg>
-        <svg class="decoration-arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" style="top: 20%">
-          <title>Down-pointing arrow (design)</title>
-          <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-        </svg>
-        <span class="decoration-circle" style="top: 60%"></span>
-        <span class="decoration-circle" style="top: 0%"></span>
-        <span class="decoration-circle" style="top: 100%"></span>
-      </div>
-    </section>
-
-    <section class="more-about">
-      <h2>~ More about me in<br class="mobile-break" /> <a href="/book">my book!</a>&nbsp;
-        <a href="/book" aria-label="Read my book"><img class="book-image light-only" src="/img/Book.png" alt="" /><img class="book-image dark-only" src="/img/Book Dark.png" alt="" /></a> ~
-      </h2>
-      <span class="more-about-line" aria-hidden="true"></span>
-      <span class="more-about-circle more-about-circle--top" aria-hidden="true"></span>
-      <span class="more-about-circle more-about-circle--bottom" aria-hidden="true"></span>
-    </section>
+    <MoreAbout />
   </div>
 </Main>
