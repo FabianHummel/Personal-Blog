@@ -87,6 +87,59 @@ html {
     pointer-events: none;
 }
 
+.hero-snow {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-snow-layer {
+    position: absolute;
+    inset: -480px -1rem;
+    background-repeat: repeat;
+    will-change: transform, translate;
+}
+
+.hero-snow-layer--far {
+    opacity: 0.32;
+    filter: blur(0.25px);
+    background-image:
+        radial-gradient(1px 1px at 24px 31px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(1px 1px at 102px 76px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(1px 1px at 168px 143px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(1px 1px at 57px 201px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(1px 1px at 139px 228px, var(--decoration-gray) 95%, transparent);
+    background-size: 200px 260px;
+    animation: snow-fall-far 14s linear infinite, snow-sway-far 6s ease-in-out infinite alternate;
+}
+
+.hero-snow-layer--middle {
+    opacity: 0.42;
+    filter: blur(0.2px);
+    background-image:
+        radial-gradient(1.5px 1.5px at 43px 59px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(1.25px 1.25px at 172px 139px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(1.5px 1.5px at 267px 247px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(1.25px 1.25px at 102px 319px, var(--decoration-gray) 95%, transparent);
+    background-size: 320px 360px;
+    animation: snow-fall-middle 10s linear infinite, snow-sway-middle 4s ease-in-out infinite alternate;
+    animation-delay: -7s, -2s;
+}
+
+.hero-snow-layer--near {
+    opacity: 0.52;
+    filter: blur(0.45px);
+    background-image:
+        radial-gradient(2px 2px at 88px 91px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(2.5px 2.5px at 319px 264px, var(--decoration-gray) 95%, transparent),
+        radial-gradient(2px 2px at 207px 419px, var(--decoration-gray) 95%, transparent);
+    background-size: 420px 480px;
+    animation: snow-fall-near 8s linear infinite, snow-sway-near 5s ease-in-out infinite alternate;
+    animation-delay: -4s, -1.5s;
+}
+
 .background-canvas {
     --bg-x: 80%;
     --bg-y: 0%;
@@ -450,6 +503,51 @@ html:has(#theme-toggle:checked) .dark-only {
     to {
         --idle-offset-x: 1.5px;
         --idle-offset-y: 1.5px;
+    }
+}
+
+@keyframes snow-fall-far {
+    to {
+        transform: translate3d(0, 260px, 0);
+    }
+}
+
+@keyframes snow-fall-middle {
+    to {
+        transform: translate3d(0, 360px, 0);
+    }
+}
+
+@keyframes snow-fall-near {
+    to {
+        transform: translate3d(0, 480px, 0);
+    }
+}
+
+@keyframes snow-sway-far {
+    from {
+        translate: -5px 0;
+    }
+    to {
+        translate: 5px 0;
+    }
+}
+
+@keyframes snow-sway-middle {
+    from {
+        translate: 9px 0;
+    }
+    to {
+        translate: -9px 0;
+    }
+}
+
+@keyframes snow-sway-near {
+    from {
+        translate: -14px 0;
+    }
+    to {
+        translate: 14px 0;
     }
 }
 
@@ -904,6 +1002,10 @@ html:has(#theme-toggle:checked) .dark-only {
     .hero-background {
         animation: none;
         translate: none;
+    }
+
+    .hero-snow {
+        display: none;
     }
 
     .background-scene {
