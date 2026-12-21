@@ -1,9 +1,56 @@
+@font-face {
+    font-family: bitmirror;
+    src: url('/font/bitmirror.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: spectral;
+    src: url('/font/Spectral-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 80%;
+}
+
+@font-face {
+    font-family: spectral;
+    src: url('/font/Spectral-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 80%;
+}
+
+@font-face {
+    font-family: spectral;
+    src: url('/font/Spectral-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+    size-adjust: 80%;
+}
+
 :root {
     color-scheme: light dark;
+    --navbar-height: 128px;
+    --font-main: bitmirror, sans-serif;
+    --font-spectral: spectral, serif;
 
     --white: light-dark(rgb(245, 245, 245), rgb(20, 20, 20));
     --gray: light-dark(rgb(235, 235, 235), rgb(40, 40, 40));
     --black: light-dark(rgb(40, 40, 40), rgb(205, 205, 205));
+    --darkgray: rgb(90, 90, 90);
+    --decoration-gray: light-dark(rgb(205, 205, 205), rgb(90, 90, 90));
+    --light: light-dark(rgb(235, 235, 235), rgb(40, 40, 40));
+    --dark: rgb(20, 20, 20);
+}
+
+@media (max-width: 640px) {
+    :root {
+        --navbar-height: 96px;
+    }
 }
 
 html:has(#theme-toggle:checked) {
@@ -24,12 +71,76 @@ html:has(#theme-toggle:checked) {
 }
 
 body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
     background: var(--white);
+    color: var(--black);
+    font-family: var(--font-spectral);
+    font-size: 1.5rem;
+    line-height: 1.55;
 }
 
-/* Default: System is Light */
-.dark-only {
-    display: none;
+main {
+    width: 100%;
+    max-width: 93.75rem;
+    flex: 1;
+    margin-inline: auto;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-main);
+    font-weight: normal;
+    line-height: 1.25;
+    text-transform: lowercase;
+}
+
+h1 {
+    font-size: 2.3rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+}
+
+p,
+li,
+th,
+td {
+    font-size: 1.5rem;
+}
+
+p,
+li {
+    text-align: justify;
+}
+
+a {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+}
+
+*[hidden] {
+    display: none !important;
+}
+
+hr {
+    border-bottom: 2px solid var(--light);
+}
+
+@media (min-width: 768px) {
+    p,
+    li {
+        text-align: left;
+    }
 }
 
 /* System is Light + Checkbox checked -> Dark Mode */
@@ -43,14 +154,6 @@ html:has(#theme-toggle:checked) .dark-only {
 
 /* System is Dark */
 @media (prefers-color-scheme: dark) {
-    .light-only {
-        display: none;
-    }
-
-    .dark-only {
-        display: revert;
-    }
-
     /* System is Dark + Checkbox checked -> Light Mode */
     html:has(#theme-toggle:checked) .light-only {
         display: revert;

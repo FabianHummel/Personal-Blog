@@ -61,4 +61,18 @@ const pixelStyles = {
     image-rendering: pixelated;
     display: block;
   }
+
+  .pixel-img.dark-only {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .pixel-img.light-only {
+      display: none;
+    }
+
+    .pixel-img.dark-only {
+      display: block;
+    }
+  }
 </style>

@@ -3,7 +3,7 @@ import Logo from './logo.astro';
 import PixelImage from './pixel-image.astro';
 ---
 
-<header>
+<header id="navbar">
   <a href="/" class="logo-link" aria-label="Home">
     <Logo />
   </a>
@@ -29,8 +29,11 @@ import PixelImage from './pixel-image.astro';
 
 
     <label class="theme-switch">
-      <input type="checkbox" id="theme-toggle" />
-      <PixelImage src="img/Moon.png" w={12} h={12} scale={3} alt="Toggle Theme" />
+      <input type="checkbox" id="theme-toggle" aria-label="Toggle theme" />
+      <span class="theme-icons" aria-hidden="true">
+        <PixelImage src="/img/Moon.png" w={12} h={12} scale={3} alt="" class="theme-icon-moon" />
+        <PixelImage src="/img/Sun.png" w={12} h={12} scale={3} alt="" class="theme-icon-sun" />
+      </span>
     </label>
   </nav>
 </header>
@@ -47,9 +50,23 @@ import PixelImage from './pixel-image.astro';
     grid-template-columns: auto 1fr;
     grid-template-rows: 1fr;
     place-items: center;
-    background-color: var(--nav-bg);
-    border-bottom: 2px solid var(--nav-border);
-    transition: border-bottom-width 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    background-color: var(--white);
+    border-bottom: 0 solid var(--gray);
+    transition: border-bottom-width 0.2s ease, transform 0.2s ease;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    header {
+      animation: navbar-border linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 2px;
+    }
+
+    @keyframes navbar-border {
+      to {
+        border-bottom-width: 2px;
+      }
+    }
   }
 
   .logo-link {
@@ -57,14 +74,15 @@ import PixelImage from './pixel-image.astro';
     height: 5rem;
     display: flex;
     align-items: center;
-    fill: var(--logo-fill);
+    fill: var(--black);
   }
 
   .site-title {
     display: none;
     margin: 0;
     font-family: var(--font-main, system-ui, sans-serif);
-    font-size: 1.125rem;
+    font-size: 2.3rem;
+    color: var(--black);
     text-align: center;
     white-space: nowrap;
   }
@@ -81,13 +99,58 @@ import PixelImage from './pixel-image.astro';
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    white-space: nowrap;
+  }
+
+  .theme-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .theme-switch input:focus-visible + .theme-icons {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .theme-icons {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .theme-icon-sun {
+    display: none;
+  }
+
+  .theme-switch input:checked + .theme-icons .theme-icon-moon {
+    display: none;
+  }
+
+  .theme-switch input:checked + .theme-icons .theme-icon-sun {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .theme-icon-moon {
+      display: none;
+    }
+
+    .theme-icon-sun {
+      display: block;
+    }
+
+    .theme-switch input:checked + .theme-icons .theme-icon-moon {
+      display: block;
+    }
+
+    .theme-switch input:checked + .theme-icons .theme-icon-sun {
+      display: none;
+    }
   }
 
   /* sm: 640px */
   @media (min-width: 640px) {
-    #navbar {
+    header {
       padding-inline: 2.5rem;
     }
 
@@ -102,7 +165,7 @@ import PixelImage from './pixel-image.astro';
 
   /* lg: 1024px */
   @media (min-width: 1024px) {
-    #navbar {
+    header {
       grid-template-columns: 0.5fr 1fr 0.5fr;
     }
 
