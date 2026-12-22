@@ -1,0 +1,75 @@
+---
+import PixelImage from '../pixel-image.astro';
+---
+
+<div id="music-player" class="music-player" transition:persist="music-player">
+  <audio data-music-audio loop preload="none">
+    <track kind="captions" />
+  </audio>
+  <div class="music-player-bar">
+    <div class="music-player-controls">
+      <button type="button" disabled data-music-action="previous" aria-label="Play previous song">
+        <PixelImage src="/img/music/previous.png" darkSrc="/img/music/previous Dark.png" w={5} h={5} scale={4} alt="" />
+      </button>
+      <button type="button" disabled data-music-action="toggle" aria-label="Play">
+        <span data-player-state="play">
+          <PixelImage src="/img/music/play.png" darkSrc="/img/music/play Dark.png" w={5} h={5} scale={4} alt="" />
+        </span>
+        <span data-player-state="pause" hidden>
+          <PixelImage src="/img/music/pause.png" darkSrc="/img/music/pause Dark.png" w={5} h={5} scale={4} alt="" />
+        </span>
+      </button>
+      <button type="button" disabled data-music-action="next" aria-label="Play next song">
+        <PixelImage src="/img/music/next.png" darkSrc="/img/music/next Dark.png" w={5} h={5} scale={4} alt="" />
+      </button>
+      <span class="music-player-title" data-current-title></span>
+    </div>
+    <div class="music-player-title-center" data-current-title></div>
+    <div class="music-player-volume">
+      <button type="button" disabled data-music-action="mute-master" aria-label="Mute master volume">
+        <span data-master-volume-icon="muted" hidden>
+          <PixelImage src="/img/music/muted.png" darkSrc="/img/music/muted Dark.png" w={10} h={8} scale={3} alt="" />
+        </span>
+        <span data-master-volume-icon="silent">
+          <PixelImage src="/img/music/silent.png" darkSrc="/img/music/silent Dark.png" w={10} h={8} scale={3} alt="" />
+        </span>
+        <span data-master-volume-icon="loud" hidden>
+          <PixelImage src="/img/music/loud.png" darkSrc="/img/music/loud Dark.png" w={10} h={8} scale={3} alt="" />
+        </span>
+      </button>
+      <div class="music-master-slider">
+        <input
+          class="music-range"
+          type="range"
+          disabled
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.33"
+          data-music-action="master-volume"
+          aria-label="Master volume"
+        />
+        <span class="music-slider-knob" aria-hidden="true">
+          <PixelImage src="/img/music/knob.png" darkSrc="/img/music/knob Dark.png" w={5} h={5} scale={3} alt="" />
+        </span>
+      </div>
+      <button type="button" disabled data-music-action="close" aria-label="Stop playback and close player">
+        <PixelImage src="/img/music/close.png" darkSrc="/img/music/close Dark.png" w={5} h={5} scale={4} alt="" />
+      </button>
+    </div>
+    <div class="music-player-progress">
+      <input
+        class="music-progress-range"
+        type="range"
+        disabled
+        min="0"
+        max="1"
+        step="0.1"
+        value="0"
+        data-music-action="seek-current"
+        aria-label="Seek through current song"
+      />
+    </div>
+  </div>
+  <p class="music-player-status" data-player-status role="status" aria-live="polite" hidden></p>
+</div>

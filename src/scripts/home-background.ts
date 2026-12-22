@@ -3,10 +3,20 @@ interface SceneImages {
   subject: ImageBitmap;
 }
 
-const canvas = document.querySelector<HTMLCanvasElement>('.background-canvas');
-const background = canvas?.closest<HTMLElement>('.hero-background');
+let cleanupBackground: (() => void) | undefined;
+let activeBackground: HTMLElement | null = null;
 
-if (canvas && background) {
+function initializeHomeBackground() {
+  const canvas = document.querySelector<HTMLCanvasElement>('.background-canvas');
+  const background = canvas?.closest<HTMLElement>('.hero-background');
+  if (background && background === activeBackground) return;
+
+  cleanupBackground?.();
+  cleanupBackground = undefined;
+  activeBackground = null;
+  if (!canvas || !background) return;
+  activeBackground = background;
+
   const depthFactor = 5;
   let targetOffsetX = 0;
   let targetOffsetY = 0;
@@ -41,6 +51,12 @@ if (canvas && background) {
 
   window.addEventListener('mousemove', handleMouseMove, { passive: true });
   window.addEventListener('deviceorientation', handleDeviceOrientation);
+  cleanupBackground = () => {
+    window.removeEventListener('mousemove', handleMouseMove);
+    window.removeEventListener('deviceorientation', handleDeviceOrientation);
+    if (activeBackground === background) activeBackground = null;
+    cleanupBackground = undefined;
+  };
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = reducedMotion
@@ -89,12 +105,15 @@ if (canvas && background) {
           subject.close();
         });
         sceneCache.clear();
+        activeBackground = null;
+        cleanupBackground = undefined;
         textures.forEach((texture) => gl.deleteTexture(texture));
         if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
         if (vertexArray) gl.deleteVertexArray(vertexArray);
         if (program) gl.deleteProgram(program);
         shaders.forEach((shader) => gl.deleteShader(shader));
       };
+      cleanupBackground = dispose;
 
       const fail = (error: unknown) => {
         if (disposed) return;
@@ -417,3 +436,11 @@ if (canvas && background) {
     console.warn('WebGL 2 is unavailable. Using the CSS background animation.');
   }
 }
+
+document.addEventListener('astro:before-swap', () => {
+  cleanupBackground?.();
+  cleanupBackground = undefined;
+  activeBackground = null;
+});
+document.addEventListener('astro:page-load', initializeHomeBackground);
+initializeHomeBackground();

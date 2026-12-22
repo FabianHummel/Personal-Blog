@@ -20,7 +20,7 @@ import PixelImage from './pixel-image.astro';
     <a href="/gallery">
       <PixelImage src="/img/Gallery.png" darkSrc="/img/Gallery Dark.png" w={12} h={12} scale={3} alt="Gallery" />
     </a>
-    <a href="/music">
+    <a href="/music" id="music-nav-link">
       <PixelImage src="/img/Music.png" darkSrc="/img/Music Dark.png" w={12} h={12} scale={3} alt="Music" />
     </a>
     <a href="https://github.com/FabianHummel">
@@ -84,6 +84,7 @@ import PixelImage from './pixel-image.astro';
     font-size: 2.3rem;
     color: var(--black);
     text-align: center;
+    text-transform: lowercase;
     white-space: nowrap;
   }
 
@@ -99,6 +100,25 @@ import PixelImage from './pixel-image.astro';
     display: flex;
     align-items: center;
     line-height: 0;
+  }
+
+  #music-nav-link.is-playing {
+    transform-origin: center;
+    animation: music-playing 0.6s linear infinite alternate;
+  }
+
+  @keyframes music-playing {
+    0% {
+      transform: rotate(-10deg) translateY(3px) translateX(-3px);
+    }
+
+    50% {
+      transform: rotate(0deg) translateY(0);
+    }
+
+    100% {
+      transform: rotate(10deg) translateY(3px) translateX(3px);
+    }
   }
 
   .theme-switch {
@@ -179,6 +199,12 @@ import PixelImage from './pixel-image.astro';
 
     .site-title {
       display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #music-nav-link.is-playing {
+      animation: none;
     }
   }
 </style>

@@ -1,0 +1,83 @@
+---
+import PixelImage from '../pixel-image.astro';
+
+interface Track {
+  title: string;
+  song: string;
+  length: number;
+  spectrum: number[];
+}
+
+interface Props {
+  track: Track;
+  index: number;
+}
+
+const { track, index } = Astro.props;
+---
+
+<section class="music-track" aria-labelledby={`music-track-${index}-title`}>
+  <div class="music-track-heading">
+    <h3 id={`music-track-${index}-title`}>{index + 1}. {track.title}</h3>
+  </div>
+  <div class="music-track-controls">
+    <button type="button" disabled data-music-action="toggle-track" data-track={track.song} aria-label={`Play ${track.title}`}>
+      <span data-music-state="play">
+        <PixelImage src="/img/music/play.png" darkSrc="/img/music/play Dark.png" w={5} h={5} scale={4} alt="" />
+      </span>
+      <span data-music-state="pause" hidden>
+        <PixelImage src="/img/music/pause.png" darkSrc="/img/music/pause Dark.png" w={5} h={5} scale={4} alt="" />
+      </span>
+    </button>
+    <button type="button" disabled data-music-action="mute-track" data-track={track.song} aria-label={`Mute ${track.title}`}>
+      <span data-volume-icon="muted" hidden>
+        <PixelImage src="/img/music/muted.png" darkSrc="/img/music/muted Dark.png" w={10} h={8} scale={3} alt="" />
+      </span>
+      <span data-volume-icon="silent">
+        <PixelImage src="/img/music/silent.png" darkSrc="/img/music/silent Dark.png" w={10} h={8} scale={3} alt="" />
+      </span>
+      <span data-volume-icon="loud" hidden>
+        <PixelImage src="/img/music/loud.png" darkSrc="/img/music/loud Dark.png" w={10} h={8} scale={3} alt="" />
+      </span>
+    </button>
+    <div class="music-volume-slider">
+      <input
+        class="music-range"
+        type="range"
+        disabled
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.33"
+        data-music-action="track-volume"
+        data-track={track.song}
+        aria-label={`${track.title} volume`}
+      />
+      <span class="music-volume-knob" aria-hidden="true">
+        <PixelImage src="/img/music/knob.png" darkSrc="/img/music/knob Dark.png" w={5} h={5} scale={3} alt="" />
+      </span>
+    </div>
+  </div>
+  <div class="music-track-waveform">
+    {track.spectrum.map((height, barIndex) => (
+      <span
+        class:list={['music-waveform-bar', { 'music-waveform-bar--wide': barIndex % 2 === 0 }]}
+        style={`height: ${height * 100}%`}
+        aria-hidden="true"
+      ></span>
+    ))}
+    <input
+      class="music-seek-range"
+      type="range"
+      disabled
+      min="0"
+      max={track.length}
+      step="0.1"
+      value="0"
+      data-music-action="seek"
+      data-track={track.song}
+      aria-label={`Seek ${track.title}`}
+    />
+  </div>
+  <span class="music-track-decoration" aria-hidden="true"></span>
+</section>
