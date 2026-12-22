@@ -1,9 +1,15 @@
 ---
 import Logo from './logo.astro';
 import PixelImage from './pixel-image.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
 ---
 
-<footer class="site-footer">
+<footer class:list={['site-footer', className]}>
   <div class="footer-credit">
     <div class="footer-logo">
       <Logo />
@@ -31,7 +37,7 @@ import PixelImage from './pixel-image.astro';
           </a>
         </td>
         <td>
-          <a href="/book/squavy.md">
+          <a href="/book/squavy">
             <PixelImage src="/img/footer/Squavy.png" alt="" w={6} h={6} scale={3} class="footer-icon" />
             Squavy
           </a>
@@ -45,7 +51,7 @@ import PixelImage from './pixel-image.astro';
           </a>
         </td>
         <td>
-          <a href="/book/skys-horizon.md">
+          <a href="/book/skys-horizon">
             <PixelImage src="/img/footer/Skys Horizon.png" darkSrc="/img/footer/Skys Horizon Dark.png" alt="" w={6} h={6} scale={3} class="footer-icon" />
             Sky's Horizon
           </a>
@@ -59,7 +65,7 @@ import PixelImage from './pixel-image.astro';
           </a>
         </td>
         <td>
-          <a href="/book/heast-messenger.md">
+          <a href="/book/heast-messenger">
             <PixelImage src="/img/footer/Heast Messenger.png" alt="" w={6} h={6} scale={3} class="footer-icon" />
             Heast Messenger
           </a>

@@ -1,0 +1,328 @@
+{
+    "welcome.md": {
+        "title": "Welcome :)"
+    },
+    "about-me.md": {
+        "title": "About Me",
+        "children": {
+            "my-profile-picture.md": {
+                "title": "My Profile Picture",
+                "children": {
+                    "profile-picture-evolution.md": {
+                        "title": "Profile Picture Evolution"
+                    },
+                    "other-profile-pictures.md": {
+                        "title": "Other profile pictures"
+                    }
+                }
+            },
+            "my-fursonas": {
+                "title": "My Fursonas",
+                "children": {
+                    "fabi.md": {
+                        "title": "Fabi"
+                    },
+                    "bumble.md": {
+                        "title": "Bumble"
+                    }
+                }
+            },
+            "about-my-portfolio.md": {
+                "title": "About my Portfolio"
+            },
+            "(web)-design.md": {
+                "title": "(Web)-Design"
+            },
+            "software-development.md": {
+                "title": "Software Development"
+            },
+            "learning-new-things.md": {
+                "title": "Leaning new things"
+            }
+        }
+    },
+    "my-projects": {
+        "title": "My Heart and Soul"
+    },
+    "skys-horizon.md": {
+        "title": "Sky's Horizon",
+        "children": {
+            "devlogs": {
+                "title": "Devlogs",
+                "children": {
+                    "spaceship-hangar.md": {
+                        "title": "Spaceship Hangar"
+                    },
+                    "space-warp.md": {
+                        "title": "Space Warp"
+                    },
+                    "animated-logo.md": {
+                        "title": "Animated Logo"
+                    },
+                    "hangar-door-and-ceiling-lights.md": {
+                        "title": "Hangar Door & Ceiling Lights"
+                    },
+                    "rendering-3d-models.md": {
+                        "title": "Rendering 3D Models"
+                    },
+                    "build-pipeline.md": {
+                        "title": "Build Pipeline"
+                    }
+                }
+            },
+            "history": {
+                "title": "History",
+                "children": {
+                    "minecraft.md": {
+                        "title": "1. Minecraft"
+                    },
+                    "unity.md": {
+                        "title": "2. Unity"
+                    },
+                    "back-to-minecraft.md": {
+                        "title": "3. Back to Minecraft"
+                    },
+                    "godot.md": {
+                        "title": "4. Godot"
+                    },
+                    "minecraft-again.md": {
+                        "title": "5. Minecraft - Again?"
+                    }
+                }
+            }
+        }
+    },
+    "heast-messenger.md": {
+        "title": "Heast Messenger",
+        "children": {
+            "history": {
+                "title": "History",
+                "children": {
+                    "whoerld-wide-messenger.md": {
+                        "title": "Whoerld Wide Messenger"
+                    },
+                    "heast-messenger-java.md": {
+                        "title": "Heast Messenger (Java)"
+                    },
+                    "heast-messenger-cs.md": {
+                        "title": "Heast Messenger (C#)"
+                    }
+                }
+            },
+            "devlogs": {
+                "title": "Devlogs",
+                "children": {
+                    "security-layers.md": {
+                        "title": "Security Layers"
+                    }
+                }
+            }
+        }
+    },
+    "squavy.md": {
+        "title": "Squavy",
+        "children": {
+            "history": {
+                "title": "History",
+                "children": {
+                    "harmony-hub.md": {
+                        "title": "Harmony Hub"
+                    },
+                    "squavy-old.md": {
+                        "title": "Squavy (Old)"
+                    },
+                    "squavy.md": {
+                        "title": "Squavy"
+                    }
+                }
+            },
+            "devlogs": {
+                "title": "Devlogs",
+                "children": {
+                    "aseprite-integration.md": {
+                        "title": "Aseprite Integration"
+                    },
+                    "dockerizing-squavy.md": {
+                        "title": "Dockerizing Squavy"
+                    },
+                    "synthesizer-architecture": {
+                        "title": "Synth Architecture",
+                        "children": {
+                            "history.md": {
+                                "title": "History"
+                            },
+                            "compiling-to-webassembly.md": {
+                                "title": "Web Assembly"
+                            },
+                            "return-of-the-webaudioapi.md": {
+                                "title": "Web Audio API"
+                            },
+                            "interacting-with-the-synthesizer.md": {
+                                "title": "Communication via JS"
+                            },
+                            "adding-cpp-support.md": {
+                                "title": "Adding C++"
+                            },
+                            "preparing-the-synthesizer.md": {
+                                "title": "Preparing the Synth"
+                            },
+                            "introducing-cxx.md": {
+                                "title": "Introducing CXX"
+                            },
+                            "marrying-rust-and-cmake.md": {
+                                "title": "Marrying Rust & CMake"
+                            },
+                            "interacting-with-the-synthesizer-cpp.md": {
+                                "title": "Communication via C++"
+                            },
+                            "building-the-frontend.md": {
+                                "title": "Building the Frontend"
+                            }
+                        }
+                    },
+                    "explaining-cxx-bindgen.md": {
+                        "title": "Explaining cxx_bindgen"
+                    }
+                }
+            },
+            "diploma-thesis.pdf": {
+                "title": "Diploma Thesis",
+                "isDownloadable": true
+            },
+            "business-plan.pdf": {
+                "title": "Business Plan",
+                "isDownloadable": true
+            }
+        }
+    },
+    "table-tennis.md": {
+        "title": "Table Tennis",
+        "children": {
+            "ecs.md": {
+                "title": "ECS Implementation"
+            }
+        }
+    },
+    "a-sailors-tale.md": {
+        "title": "A Sailor's Tale"
+    },
+    "random-projects": {
+        "title": "Other Tech-Stuff"
+    },
+    "diy-car-hud.md": {
+        "title": "DIY Car Hud"
+    },
+    "other-stuff": {
+        "title": "Random Stuff"
+    },
+    "unity-games.md": {
+        "title": "Unity Games",
+        "children": {
+            "count-it.md": {
+                "title": "Count It!"
+            }
+        }
+    },
+    "unpopular-opinions.md": {
+        "title": "Unpopular Opinions",
+        "children": {
+            "my-take-on-ai.md": {
+                "title": "My take on AI"
+            },
+            "hate-over-social-norms.md": {
+                "title": "Hate over Social Norms"
+            }
+        }
+    },
+    "running-heurigen.md": {
+        "title": "Running Heurigen",
+        "children": {
+            "business-plan.pdf": {
+                "title": "Business Plan",
+                "isDownloadable": true
+            }
+        }
+    },
+    "vorsprung-durch-technik.md": {
+        "title": "Vorsprung durch Technik",
+        "children": {
+            "about-my-car.md": {
+                "title": "About my car"
+            },
+            "show-room.md": {
+                "title": "Show Room"
+            },
+            "where-the-pain-begins": {
+                "title": "Here we go..."
+            },
+            "lowering-springs.md": {
+                "title": "Lowering Springs"
+            },
+            "car-is-too-low.md": {
+                "title": "The car is too low"
+            },
+            "spaccer-for-the-rescue.md": {
+                "title": "Spaccer for the rescue"
+            },
+            "about-a-year-later": {
+                "title": "About a year later"
+            },
+            "broken-parking-brake.md": {
+                "title": "Broken parking brake"
+            },
+            "changing-brakes-on-an-audi.md": {
+                "title": "Changing brakes on an Audi"
+            },
+            "steering-alignment.md": {
+                "title": "Steering Alignment"
+            },
+            "loose-brake-caliper-bolt.md": {
+                "title": "Loose brake caliper bolt"
+            }
+        }
+    },
+    "fursuit-making.md": {
+        "title": "Fursuit making",
+        "children": {
+            "how-did-i-end-up-here.md": {
+                "title": "How did I end up here?"
+            },
+            "my-fursona.md": {
+                "title": "My Fursona"
+            },
+            "planning-the-design.md": {
+                "title": "Planning the Design"
+            },
+            "acquiring-faux-fur.md": {
+                "title": "Acquiring Faux Fur"
+            },
+            "fur-color-comparison.md": {
+                "title": "Fur color comparison"
+            },
+            "ordering-again.md": {
+                "title": "Ordering again!"
+            },
+            "making-the-tail.md": {
+                "title": "Making the Tail"
+            },
+            "small-change-of-plans.md": {
+                "title": "Small change of plans"
+            },
+            "preparing-the-head-base.md": {
+                "title": "Preparing the Head Base"
+            },
+            "ducktape-dummy.md": {
+                "title": "Ducktape Dummy"
+            },
+            "furring-the-head.md": {
+                "title": "Furring the Head"
+            },
+            "cost-overview.md": {
+                "title": "Cost Overview"
+            },
+            "diy-glass-cabinet.md": {
+                "title": "DIY Glass Cabinet"
+            }
+        }
+    }
+}

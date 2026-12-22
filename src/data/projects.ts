@@ -18,10 +18,10 @@ export const projectItems: ProjectItem[] = [
     title: "Sky's Horizon",
     id: 'skys-horizon',
     createDate: '2022-06-25',
-    bookLink: 'skys-horizon.md',
+    bookLink: 'skys-horizon',
     description: [
       `<p>Venture through foreign tales, research advanced technology, seek friendship with the unknown in the world of Sky's Horizon. You and your companion Chris stand up against the oppression of a leading institute in space exploration. However, the fight comes at high costs - Chris sacrifices his life for you to escape. Things get only worse from here after you unexpectedly crash on planet Sorax 4B, where you face extreme conditions and other dangers to look out for, so be prepared for an outrageous adventure.</p>`,
-      `<p>Sky's Horizon is a first person story-told game with a focus on exploration and survival. The idea for this game has been in my head for many years now, but I never really got around to actually creating it until recently. For more in-depth information I really recommend reading the project's article <a href="/book/skys-horizon.md">here</a>.</p>`,
+      `<p>Sky's Horizon is a first person story-told game with a focus on exploration and survival. The idea for this game has been in my head for many years now, but I never really got around to actually creating it until recently. For more in-depth information I really recommend reading the project's article <a href="/book/skys-horizon">here</a>.</p>`,
     ],
     links: [{ name: 'github', url: 'https://github.com/FabianHummel/Skys-Horizon' }],
     tags: ['Minecraft', 'Story', 'Space exploration'],
@@ -31,10 +31,10 @@ export const projectItems: ProjectItem[] = [
     title: 'Squavy',
     id: 'squavy',
     createDate: '2023-09-29',
-    bookLink: 'squavy.md',
+    bookLink: 'squavy',
     description: [
       `<p>Squavy is a Digital Audio Workstation (DAW) written in SolidJS/Typescript and a partially native Rust backend for realtime collaboration and audio synthesis all within the browser.</p>`,
-      `<p>It's probably one of my most ambitious project of all time, because it spreads over such a broad spectrum of software development, such as realtime audio synthesis, complex mathematics, realtime networking and integrating all of this into a performant web-application. During development, me and my team members have come across numerous difficulties that we had to overcome, but more about that in the articles <a href="/book/squavy.md">here</a>!</p>`,
+      `<p>It's probably one of my most ambitious project of all time, because it spreads over such a broad spectrum of software development, such as realtime audio synthesis, complex mathematics, realtime networking and integrating all of this into a performant web-application. During development, me and my team members have come across numerous difficulties that we had to overcome, but more about that in the articles <a href="/book/squavy">here</a>!</p>`,
     ],
     links: [{ name: 'github', url: 'https://github.com/Squavy-DAW/Squavy' }],
     tags: ['Web', 'Audio', 'Rust'],
@@ -56,7 +56,7 @@ export const projectItems: ProjectItem[] = [
     title: 'Heast Messenger',
     id: 'heast-messenger',
     createDate: '2022-06-22',
-    bookLink: 'heast-messenger.md',
+    bookLink: 'heast-messenger',
     description: [
       `<p class="project-font">Heast Messenger is a decentralized, community-driven messenger service with high security standards in mind, written in .NET C#. We want to have the benefits of quickly writing a message to a relative, but also having a fun place to hang out with your gaming-friends - like Discord, but with privacy. Heast Messenger is not built to focus on one specific group of people, but rather being a place for everyone to connect with each other.</p>`,
       '<hr />',
@@ -89,7 +89,7 @@ export const projectItems: ProjectItem[] = [
     title: "A Sailor's Tale",
     id: 'a-sailors-tale',
     createDate: '2022-09-18',
-    bookLink: 'a-sailors-tale.md',
+    bookLink: 'a-sailors-tale',
     description: [
       `<p class="project-font">A Sailor's Tale is an adventorous retro game about a seemingly lonely sailor. Complete quests in a storyline-driven world full of fun things to explore.</p>`,
       '<hr />',

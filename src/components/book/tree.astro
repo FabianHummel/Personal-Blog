@@ -1,0 +1,15 @@
+---
+import type { BookEntry } from '../../data/book';
+import TreeItem from './tree-item.astro';
+
+interface Props {
+  entries: BookEntry[];
+  currentSlug: string;
+}
+
+const { entries, currentSlug } = Astro.props;
+---
+
+<ul class="book-tree">
+  {entries.map((node) => <TreeItem node={node} currentSlug={currentSlug} />)}
+</ul>

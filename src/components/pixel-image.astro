@@ -38,7 +38,7 @@ const pixelStyles = {
   alt={alt}
   draggable="false"
   class:list={['pixel-img', { 'light-only': Boolean(darkSrc) }, className]}
-  style={[pixelStyles, style]}
+  style={style ? [pixelStyles, style] : pixelStyles}
   {...other}
 />
 
@@ -49,7 +49,7 @@ const pixelStyles = {
       alt={alt}
       draggable="false"
       class:list={['pixel-img dark-only', className]}
-      style={[pixelStyles, style]}
+      style={style ? [pixelStyles, style] : pixelStyles}
       {...other}
     />
   )

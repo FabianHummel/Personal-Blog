@@ -1,0 +1,75 @@
+---
+import Main from '../../layouts/main.astro';
+import Footer from '../footer.astro';
+import PixelImage from '../pixel-image.astro';
+import BookTree from './tree.astro';
+import type { BookBreadcrumb, BookEntry } from '../../data/book';
+import { bookTree } from '../../data/book';
+import '../../styles/book.css';
+
+interface Props {
+  currentSlug: string;
+  breadcrumbs: BookBreadcrumb[];
+  previous?: BookEntry;
+  next?: BookEntry;
+  isPdf?: boolean;
+}
+
+const { currentSlug, breadcrumbs, previous, next, isPdf = false } = Astro.props;
+---
+
+<Main hideFooter>
+  <div id="book-page">
+    <aside class="book-sidebar" aria-label="Book contents">
+      <BookTree entries={bookTree} currentSlug={currentSlug} />
+    </aside>
+
+    <aside class="book-mobile-sidebar" aria-label="Book contents">
+      <BookTree entries={bookTree} currentSlug={currentSlug} />
+    </aside>
+
+    {isPdf ? (
+      <slot />
+    ) : (
+      <div class="book-content-scroll">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              {breadcrumbs.map((crumb, index) => (
+                <li>
+                  {index === breadcrumbs.length - 1
+                    ? <span aria-current="page">{crumb.title}</span>
+                    : crumb.href
+                      ? <a href={crumb.href}>{crumb.title}</a>
+                      : <span>{crumb.title}</span>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <article class="book-article">
+            <slot />
+          </article>
+
+          {(previous || next) && (
+            <nav
+              class:list={['book-page-navigation', { 'book-page-navigation--welcome': currentSlug === 'welcome' }]}
+              aria-label="Article navigation"
+            >
+              {previous ? (
+                <a class="book-button" href={previous.href} rel="prev" aria-label={`Previous article: ${previous.title}`}>
+                  <PixelImage class="book-button-icon" src="/img/book/Previous.png" darkSrc="/img/book/Previous Dark.png" w={5} h={5} scale={3} alt="" />{previous.title}
+                </a>
+              ) : null}
+              {next ? (
+                <a class="book-button" href={next.href} rel="next" aria-label={`Next article: ${next.title}`}>
+                  <PixelImage class="book-button-icon" src="/img/book/Next.png" darkSrc="/img/book/Next Dark.png" w={5} h={5} scale={3} alt="" />{next.title}
+                </a>
+              ) : null}
+            </nav>
+          )}
+          <div class="book-content-spacer" />
+          <Footer class="book-content-footer" />
+      </div>
+    )}
+  </div>
+</Main>

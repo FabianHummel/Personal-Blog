@@ -1,0 +1,68 @@
+---
+import BookShell from '../../components/book/shell.astro';
+import {
+  bookEntries,
+  bookMarkdownComponents,
+  findFirstMarkdownEntry,
+  getBookNeighbors,
+} from '../../data/book';
+
+interface Props {
+  slug: string;
+}
+
+export function getStaticPaths() {
+  const contentPaths = bookEntries
+    .filter((entry) => entry.kind === 'pdf' || entry.kind === 'article' && entry.slug !== 'welcome')
+    .map((entry) => ({ params: { slug: entry.slug }, props: { slug: entry.slug } }));
+  const categoryPaths = bookEntries
+    .filter((entry) => entry.kind === 'group' && (entry.children.length > 0 || entry.hasMarkdownContent))
+    .map((entry) => ({ params: { slug: entry.slug }, props: { slug: entry.slug } }));
+  return [...contentPaths, ...categoryPaths];
+}
+
+const { slug } = Astro.props;
+const entry = bookEntries.find((item) => item.slug === slug);
+if (!entry) throw new Error(`Unknown Book route: ${slug}`);
+const redirectTarget = entry.kind === 'group' && !entry.hasMarkdownContent
+  ? findFirstMarkdownEntry(entry.children)?.href
+  : undefined;
+if (redirectTarget) return Astro.redirect(redirectTarget);
+const contentPath = entry.kind === 'article' ? entry.filePath : `${entry.slug}.md`;
+const Content = entry.kind === 'pdf' ? undefined : bookMarkdownComponents[`/src/content/book/${contentPath}`];
+if (entry.kind === 'article' && !Content) {
+  throw new Error(`Missing compiled Markdown for Book article: ${entry.filePath}`);
+}
+const { previous, next } = entry.hasMarkdownContent
+  ? getBookNeighbors(entry.slug)
+  : { previous: undefined, next: undefined };
+---
+
+<BookShell
+  currentSlug={entry.slug}
+  breadcrumbs={entry.breadcrumbs}
+  previous={previous}
+  next={next}
+  isPdf={entry.kind === 'pdf'}
+>
+  {entry.kind === 'pdf' ? (
+    <embed
+      class="book-pdf-viewer"
+      src={`/book/${entry.filePath}#toolbar=0&navpanes=0`}
+      type="application/pdf"
+      title={entry.title}
+    />
+  ) : entry.kind === 'group' ? (
+    <section class="book-category">
+      {Content ? <Content /> : <h1>{entry.title}</h1>}
+      <h2>Articles in this section</h2>
+      <ul>
+        {entry.children.map((child) => (
+          <li><a href={child.href}>{child.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ) : Content ? (
+    <Content />
+  ) : null}
+</BookShell>

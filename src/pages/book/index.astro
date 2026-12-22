@@ -1,0 +1,27 @@
+---
+import BookShell from '../../components/book/shell.astro';
+import PixelImage from '../../components/pixel-image.astro';
+import TypedText from '../../components/shared/typed-text.astro';
+import { bookArticles, getBookNeighbors } from '../../data/book';
+
+const welcome = bookArticles.find((article) => article.slug === 'welcome');
+if (!welcome) throw new Error('The Book navigation is missing its welcome entry.');
+const { next } = getBookNeighbors(welcome.slug);
+---
+
+<BookShell currentSlug={welcome.slug} breadcrumbs={welcome.breadcrumbs} next={next}>
+  <section class="book-welcome">
+    <section class="book-welcome-hero">
+      <h1><TypedText text="Welcome to my book!" /></h1>
+      <p class="book-sidebar-hint">
+        <PixelImage src="/img/book/Sidebar Hint.png" darkSrc="/img/book/Sidebar Hint Dark.png" w={6} h={5} scale={3} alt="" />
+        <span>Open Contents to browse the articles.</span>
+      </p>
+    </section>
+    <section class="book-welcome-copy">
+      <p>This collection of articles sort of serves as my mental notebook, where I capture random thoughts, progress updates and opinions regarding many different parts of my life, hobbies and interests.</p>
+      <p>It was - <i>and still is</i> - one of my biggest goals and achievements of this portfolio. I love to have all of my beloved things organized in one place and this library helped me manifest this vision.</p>
+      <p>Even though I wasn't doing exceptionally well in English and German classes, I nevertheless always liked to write stuff, so naturally I started documenting my projects.</p>
+    </section>
+  </section>
+</BookShell>

@@ -1,0 +1,58 @@
+---
+import type { BookEntry } from '../../data/book';
+import PixelImage from '../pixel-image.astro';
+
+interface Props {
+  node: BookEntry;
+  currentSlug: string;
+}
+
+const { node, currentSlug } = Astro.props;
+const isCurrent = node.slug === currentSlug;
+const isOpenBranch = currentSlug === node.slug || currentSlug.startsWith(`${node.slug}/`);
+---
+
+<li class:list={['book-tree-item', { 'book-tree-item--current': isCurrent }]}>
+  {node.children.length > 0 ? (
+    <details class="book-tree-branch" open={isOpenBranch}>
+      <summary class="book-tree-row">
+        {node.href ? (
+          <a class="book-tree-link" href={node.href} aria-current={isCurrent ? 'page' : undefined}>
+            {node.title}
+          </a>
+        ) : (
+          <span class="book-tree-label">{node.title}</span>
+        )}
+        {node.isDownloadable && (
+          <a class="book-tree-download" href={`/book/${node.filePath}`} download aria-label={`Download ${node.title}`}>
+            <PixelImage src="/img/book/Download.png" darkSrc="/img/book/Download Dark.png" w={5} h={7} scale={3} alt="" />
+          </a>
+        )}
+        <span class="book-tree-toggle book-tree-toggle--closed">
+          <PixelImage src="/img/book/Expand.png" darkSrc="/img/book/Expand Dark.png" w={5} h={5} scale={3} alt="" />
+        </span>
+        <span class="book-tree-toggle book-tree-toggle--open">
+          <PixelImage src="/img/book/Retract.png" darkSrc="/img/book/Retract Dark.png" w={5} h={5} scale={3} alt="" />
+        </span>
+      </summary>
+      <ul class="book-tree-children">
+        {node.children.map((child) => <Astro.self node={child} currentSlug={currentSlug} />)}
+      </ul>
+    </details>
+  ) : (
+    <div class:list={['book-tree-row', { 'book-tree-row--placeholder': !node.href }]}>
+      {node.href ? (
+        <a class="book-tree-link" href={node.href} aria-current={isCurrent ? 'page' : undefined}>
+          {node.title}
+        </a>
+      ) : (
+        <span class="book-tree-label">{node.title}</span>
+      )}
+      {node.isDownloadable && (
+        <a class="book-tree-download" href={`/book/${node.filePath}`} download aria-label={`Download ${node.title}`}>
+          <PixelImage src="/img/book/Download.png" darkSrc="/img/book/Download Dark.png" w={5} h={7} scale={3} alt="" />
+        </a>
+      )}
+    </div>
+  )}
+</li>

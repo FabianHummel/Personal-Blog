@@ -239,6 +239,7 @@ hr {
 }
 
 @media (min-width: 768px) {
+
     p,
     li {
         text-align: left;
