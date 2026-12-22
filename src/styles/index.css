@@ -389,36 +389,6 @@ html {
     border-radius: 0.35rem;
 }
 
-.dark-only {
-    display: none;
-}
-
-html:has(#theme-toggle:checked) .light-only {
-    display: none !important;
-}
-
-html:has(#theme-toggle:checked) .dark-only {
-    display: revert !important;
-}
-
-@media (prefers-color-scheme: dark) {
-    .light-only {
-        display: none !important;
-    }
-
-    .dark-only {
-        display: revert !important;
-    }
-
-    html:has(#theme-toggle:checked) .light-only {
-        display: revert !important;
-    }
-
-    html:has(#theme-toggle:checked) .dark-only {
-        display: none !important;
-    }
-}
-
 .austria-flag {
     display: inline-block;
     width: 1.7rem;

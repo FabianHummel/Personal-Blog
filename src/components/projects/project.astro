@@ -1,0 +1,90 @@
+---
+import type { ProjectItem } from '../../data/projects';
+
+interface Props {
+  project: ProjectItem;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const date = new Intl.DateTimeFormat('en', {
+  year: 'numeric',
+  month: 'long',
+  day: '2-digit',
+  timeZone: 'UTC',
+}).format(new Date(`${project.createDate}T00:00:00Z`));
+const decorationHeights = [153, 187, 122, 169, 141, 196];
+const decorationHeight = decorationHeights[index % decorationHeights.length];
+const binary = Array.from({ length: 10 }, (_, digit) =>
+  ((digit * 17 + project.title.length) % 2).toString(),
+).join('');
+---
+
+<section id={project.id} class="project-section">
+  <div class="project-header">
+    <img
+      class:list={['project-logo', { 'light-only': Boolean(project.darkLogo) }]}
+      src={project.logo}
+      alt={`${project.title} logo`}
+    />
+    {project.darkLogo && (
+      <img class="project-logo dark-only" src={project.darkLogo} alt="" />
+    )}
+
+    <p class="project-date">Creation date: {date}</p>
+
+    {project.bookLink && (
+      <div class="shiny-background font-main">
+        <a href={`/book/${project.bookLink}`}><p>Read the book</p></a>
+      </div>
+    )}
+  </div>
+
+  <div class="project-description">
+    {project.description.map((paragraph) => <Fragment set:html={paragraph} />)}
+  </div>
+
+  <div class="project-meta">
+    {project.tags.map((tag, tagIndex) => (
+      <>
+        <p class="projects-tag">{tag}</p>
+        {tagIndex < project.tags.length - 1 && <span class="project-tag-separator"></span>}
+      </>
+    ))}
+    <div class="project-terminal">
+      <p class="terminal-heading">{project.title} ... {binary}</p>
+      <div class="terminal-solid-line"></div>
+      <div class="terminal-dashed-line"></div>
+      <p class="terminal-links">
+        {`${'/'.repeat((index % 3) + 3)}`}
+        {project.links.map((link) => (
+          <>&nbsp;<a href={link.url}>{link.name}</a></>
+        ))}
+      </p>
+    </div>
+  </div>
+
+  {project.customImage && (
+    <img
+      class:list={['project-custom-image', `project-custom-image--${project.id}`]}
+      src={project.customImage}
+      alt="Project Image"
+    />
+  )}
+
+  <span class="project-mark project-decoration-label">0.{index + 2} {project.title}</span>
+  <span class="project-mark project-decoration-vertical"></span>
+  <span class="project-mark project-decoration-circle" style="top: 30%"></span>
+  <svg
+    class="project-mark project-decoration-dashed-line"
+    width="4"
+    height={decorationHeight}
+    viewBox={`0 0 4 ${decorationHeight}`}
+    aria-hidden="true"
+  >
+    <line x1="0" y1="0" x2="0" y2={decorationHeight} stroke-width="8" stroke-dasharray="8 8" />
+  </svg>
+  <svg class="project-mark project-decoration-arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
+  </svg>
+</section>

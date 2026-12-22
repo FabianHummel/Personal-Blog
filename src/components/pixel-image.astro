@@ -57,22 +57,9 @@ const pixelStyles = {
 
 <style>
   .pixel-img {
+    --theme-image-display: block;
     aspect-ratio: 1 / 1;
     image-rendering: pixelated;
     display: block;
-  }
-
-  .pixel-img.dark-only {
-    display: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .pixel-img.light-only {
-      display: none;
-    }
-
-    .pixel-img.dark-only {
-      display: block;
-    }
   }
 </style>
