@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@masonry-grid/vanilla": "^1.1.1",
     "astro": "^7.5.2"
   }
 }

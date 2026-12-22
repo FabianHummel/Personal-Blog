@@ -1,0 +1,59 @@
+---
+import type { GalleryImage } from '../../data/gallery';
+import PixelImage from '../pixel-image.astro';
+
+interface Props {
+  images: GalleryImage[];
+}
+
+const { images } = Astro.props;
+
+const imageAlt = (src: string) => {
+  const filename = src.slice(src.lastIndexOf('/') + 1);
+  return filename.slice(0, filename.lastIndexOf('.'));
+};
+---
+
+{images.map((image, index) => (
+  <div
+    id={`gallery-preview-${index}`}
+    class="gallery-lightbox"
+    role="dialog"
+    aria-label={`Gallery image: ${imageAlt(image.src)}`}
+  >
+    <a class="gallery-lightbox-backdrop" href={`#gallery-thumb-${index}`} aria-label="Close preview"></a>
+    <div class="gallery-lightbox-content">
+      {index === 0 ? (
+        <span class="gallery-nav gallery-nav--disabled" aria-hidden="true">
+          <PixelImage src="/img/gallery/Previous.png" darkSrc="/img/gallery/Previous.png" alt="" w={3} h={5} scale={5} />
+        </span>
+      ) : (
+        <a class="gallery-nav" href={`#gallery-preview-${index - 1}`} aria-label="Previous image">
+          <PixelImage src="/img/gallery/Previous.png" darkSrc="/img/gallery/Previous.png" alt="" w={3} h={5} scale={5} />
+        </a>
+      )}
+
+      <img
+        class="gallery-preview-image"
+        src={`/gallery/${image.src}`}
+        alt={imageAlt(image.src)}
+        width={image.width}
+        height={image.height}
+      />
+
+      {index === images.length - 1 ? (
+        <span class="gallery-nav gallery-nav--disabled" aria-hidden="true">
+          <PixelImage src="/img/gallery/Next.png" darkSrc="/img/gallery/Next.png" alt="" w={3} h={5} scale={5} />
+        </span>
+      ) : (
+        <a class="gallery-nav" href={`#gallery-preview-${index + 1}`} aria-label="Next image">
+          <PixelImage src="/img/gallery/Next.png" darkSrc="/img/gallery/Next.png" alt="" w={3} h={5} scale={5} />
+        </a>
+      )}
+    </div>
+
+    <a class="gallery-close" href={`#gallery-thumb-${index}`} aria-label="Close preview">
+      <PixelImage src="/img/gallery/Close.png" darkSrc="/img/gallery/Close.png" alt="" w={5} h={5} scale={5} />
+    </a>
+  </div>
+))}

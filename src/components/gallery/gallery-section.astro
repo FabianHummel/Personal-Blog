@@ -1,0 +1,71 @@
+---
+import type { GalleryImage } from '../../data/gallery';
+
+interface Props {
+  id: string;
+  images: GalleryImage[];
+  startIndex: number;
+  label: string;
+  circles: number[];
+  lines: { top: number; height: number }[];
+  arrows: number[];
+  wide?: boolean;
+}
+
+const { id, images, startIndex, label, circles, lines, arrows, wide = false } = Astro.props;
+
+const imageAlt = (src: string) => {
+  const filename = src.slice(src.lastIndexOf('/') + 1);
+  return filename.slice(0, filename.lastIndexOf('.'));
+};
+---
+
+<section id={id} class="gallery-section">
+  <span class="gallery-mark gallery-label">{label}</span>
+  <span class="gallery-mark gallery-vertical"></span>
+  {circles.map((top) => <span class="gallery-mark gallery-circle" style={`top:${top}%`}></span>)}
+  {lines.map(({ top, height }) => (
+    <svg
+      class="gallery-mark gallery-dashed-line"
+      width="4"
+      height={height}
+      viewBox={`0 0 4 ${height}`}
+      style={`top:${top}%`}
+      aria-hidden="true"
+    >
+      <line x1="0" y1="0" x2="0" y2={height} stroke-width="8" stroke-dasharray="8 8" />
+    </svg>
+  ))}
+  {arrows.map((top) => (
+    <svg
+      class="gallery-mark gallery-arrow"
+      viewBox="0 0 5 6"
+      xmlns="http://www.w3.org/2000/svg"
+      style={`top:${top}%`}
+      aria-hidden="true"
+    >
+      <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
+    </svg>
+  ))}
+
+  <div class="gallery-description"><slot /></div>
+  <div class:list={['gallery-grid', { 'gallery-grid--wide': wide }]}>
+    {images.map((image, index) => (
+      <a
+        id={`gallery-thumb-${startIndex + index}`}
+        class="gallery-thumb"
+        href={`#gallery-preview-${startIndex + index}`}
+        aria-label={`View ${imageAlt(image.src)}`}
+        style={`--width:${image.width};--height:${image.height}`}
+      >
+        <img
+          src={`/gallery/${image.src}`}
+          alt={imageAlt(image.src)}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+        />
+      </a>
+    ))}
+  </div>
+</section>
