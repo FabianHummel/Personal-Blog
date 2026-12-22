@@ -14,7 +14,7 @@ I don't want to replace my entire wardrobe for a different one with a glass door
 
 Amazon or other big resellers don't really sell what I needed, so I tried out several local online shops that could do that for me. Eventually I stumbled across [glas-online.at](https://glas-online.at), an Austrian glass manufacturer that produces custom glass plates with customizable cutouts, finishings, and a lot more. I measured it perfectly and did some research on which type of glass to use, how thick it needs to be to hold the weight, how wide the hinge-bridge must be at a minimum, the correct diameter for the pot hinges, etc... I feel like a carpenter now.
 
-![glas-online.at Order](diy-glass-cabinet/glas-online.at.webp?align=center&width=700px)
+![glas-online.at Order](diy-glass-cabinet/glas-online-at.webp?align=center&width=700px)
 
 I went with a 6mm thick ESG single-panel protective glass with three cutouts for pot hinges. After I picked up the glass with my dad, I immediately started installing it, and that's where the problems started.
 

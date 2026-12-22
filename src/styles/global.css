@@ -7,7 +7,7 @@
 
 @font-face {
     font-family: spectral;
-    src: url('/font/Spectral-Regular.woff') format('woff');
+    src: url('/font/spectral-regular.woff') format('woff');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
     font-family: spectral;
-    src: url('/font/Spectral-Bold.woff') format('woff');
+    src: url('/font/spectral-bold.woff') format('woff');
     font-weight: bold;
     font-style: normal;
     font-display: swap;
@@ -25,7 +25,7 @@
 
 @font-face {
     font-family: spectral;
-    src: url('/font/Spectral-Italic.woff') format('woff');
+    src: url('/font/spectral-italic.woff') format('woff');
     font-weight: normal;
     font-style: italic;
     font-display: swap;
@@ -114,8 +114,8 @@ footer {
     padding: 2.5rem 2.5rem 12rem;
     border-top: 2px solid var(--light);
     background-image:
-        url('/img/footer/Foreground.png'),
-        url('/img/footer/Background.png');
+        url('/img/footer/foreground.png'),
+        url('/img/footer/background.png');
     background-position: center bottom, center bottom;
     background-repeat: repeat-x, repeat-x;
     background-size: auto 16rem, auto 16rem;
@@ -291,8 +291,8 @@ hr {
 
     footer {
         background-image:
-            url('/img/footer/Foreground Dark.png'),
-            url('/img/footer/Background Dark.png');
+            url('/img/footer/foreground-dark.png'),
+            url('/img/footer/background-dark.png');
     }
 }
 
@@ -316,14 +316,14 @@ html:has(#theme-toggle:checked) .dark-only {
 
 html:has(#theme-toggle:checked) footer {
     background-image:
-        url('/img/footer/Foreground Dark.png'),
-        url('/img/footer/Background Dark.png');
+        url('/img/footer/foreground-dark.png'),
+        url('/img/footer/background-dark.png');
 }
 
 @media (prefers-color-scheme: dark) {
     html:has(#theme-toggle:checked) footer {
         background-image:
-            url('/img/footer/Foreground.png'),
-            url('/img/footer/Background.png');
+            url('/img/footer/foreground.png'),
+            url('/img/footer/background.png');
     }
 }

@@ -269,7 +269,7 @@ body:has(#book-page) #navbar {
     width: 14px;
     height: 14px;
     margin-right: 0.5rem;
-    background: url('/img/book/Article Link.png') center / contain no-repeat;
+    background: url('/img/book/article-link.png') center / contain no-repeat;
     content: '';
     image-rendering: pixelated;
 }
@@ -287,7 +287,7 @@ body:has(#book-page) #navbar {
     max-width: 50%;
     padding: 0.25rem 0.75rem;
     border: 12px solid;
-    border-image: url('/img/book/Link Background.png') 3 stretch;
+    border-image: url('/img/book/link-background.png') 3 stretch;
     font-family: var(--font-main);
     font-size: 1.8rem;
     line-height: 1;
@@ -635,11 +635,11 @@ body:has(#book-page) #navbar {
 
 @media (prefers-color-scheme: dark) {
     :root:not(:has(#theme-toggle:checked)) .book-button {
-        border-image-source: url('/img/book/Link Background Dark.png');
+        border-image-source: url('/img/book/link-background-dark.png');
     }
 
     :root:not(:has(#theme-toggle:checked)) .book-article .article-link::before {
-        background-image: url('/img/book/Article Link Dark.png');
+        background-image: url('/img/book/article-link-dark.png');
     }
 
     :root:not(:has(#theme-toggle:checked)) .book-content-footer>.footer-links {
@@ -648,20 +648,20 @@ body:has(#book-page) #navbar {
 }
 
 html:has(#theme-toggle:checked) .book-button {
-    border-image-source: url('/img/book/Link Background Dark.png');
+    border-image-source: url('/img/book/link-background-dark.png');
 }
 
 html:has(#theme-toggle:checked) .book-article .article-link::before {
-    background-image: url('/img/book/Article Link Dark.png');
+    background-image: url('/img/book/article-link-dark.png');
 }
 
 @media (prefers-color-scheme: dark) {
     html:has(#theme-toggle:checked) .book-button {
-        border-image-source: url('/img/book/Link Background.png');
+        border-image-source: url('/img/book/link-background.png');
     }
 
     html:has(#theme-toggle:checked) .book-article .article-link::before {
-        background-image: url('/img/book/Article Link.png');
+        background-image: url('/img/book/article-link.png');
     }
 }
 

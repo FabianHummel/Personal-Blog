@@ -25,14 +25,14 @@ const isOpenBranch = currentSlug === node.slug || currentSlug.startsWith(`${node
         )}
         {node.isDownloadable && (
           <a class="book-tree-download" href={`/book/${node.filePath}`} download aria-label={`Download ${node.title}`}>
-            <PixelImage src="/img/book/Download.png" darkSrc="/img/book/Download Dark.png" w={5} h={7} scale={3} alt="" />
+            <PixelImage src="/img/book/download.png" darkSrc="/img/book/download-dark.png" w={5} h={7} scale={3} alt="" />
           </a>
         )}
         <span class="book-tree-toggle book-tree-toggle--closed">
-          <PixelImage src="/img/book/Expand.png" darkSrc="/img/book/Expand Dark.png" w={5} h={5} scale={3} alt="" />
+          <PixelImage src="/img/book/expand.png" darkSrc="/img/book/expand-dark.png" w={5} h={5} scale={3} alt="" />
         </span>
         <span class="book-tree-toggle book-tree-toggle--open">
-          <PixelImage src="/img/book/Retract.png" darkSrc="/img/book/Retract Dark.png" w={5} h={5} scale={3} alt="" />
+          <PixelImage src="/img/book/retract.png" darkSrc="/img/book/retract-dark.png" w={5} h={5} scale={3} alt="" />
         </span>
       </summary>
       <ul class="book-tree-children">
@@ -50,7 +50,7 @@ const isOpenBranch = currentSlug === node.slug || currentSlug.startsWith(`${node
       )}
       {node.isDownloadable && (
         <a class="book-tree-download" href={`/book/${node.filePath}`} download aria-label={`Download ${node.title}`}>
-          <PixelImage src="/img/book/Download.png" darkSrc="/img/book/Download Dark.png" w={5} h={7} scale={3} alt="" />
+          <PixelImage src="/img/book/download.png" darkSrc="/img/book/download-dark.png" w={5} h={7} scale={3} alt="" />
         </a>
       )}
     </div>

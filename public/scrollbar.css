@@ -1,0 +1,21 @@
+:root {
+    scrollbar-color: var(--black) var(--light);
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--black);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--darkgray);
+}

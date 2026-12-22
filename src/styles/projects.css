@@ -218,7 +218,7 @@
     margin: 0;
     padding-inline: 0.5rem;
     border-width: 6px;
-    border-image-source: url('/img/Tag.png');
+    border-image-source: url('/img/tag.png');
     border-image-slice: 1 fill;
     color: light-dark(#fff, rgb(40, 40, 40));
     font-family: var(--font-main);
@@ -385,16 +385,16 @@
 }
 
 html:has(#theme-toggle:checked) .projects-tag {
-    border-image-source: url('/img/Tag Dark.png');
+    border-image-source: url('/img/tag-dark.png');
 }
 
 @media (prefers-color-scheme: dark) {
     .projects-tag {
-        border-image-source: url('/img/Tag Dark.png');
+        border-image-source: url('/img/tag-dark.png');
     }
 
     html:has(#theme-toggle:checked) .projects-tag {
-        border-image-source: url('/img/Tag.png');
+        border-image-source: url('/img/tag.png');
     }
 }
 
