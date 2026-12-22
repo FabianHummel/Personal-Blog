@@ -1,12 +1,33 @@
 ---
 import TypedText from '../shared/typed-text.astro';
+import { homeBackgroundPlaylist } from '../../data/home-background-playlist';
+
+const sceneDuration = 10;
+const transitionDuration = 1.5;
+const cycleDuration = homeBackgroundPlaylist.length * sceneDuration;
+const visibleUntil = ((sceneDuration - transitionDuration) / cycleDuration) * 100;
+const fadeOutAt = (sceneDuration / cycleDuration) * 100;
+const fadeInAt = ((cycleDuration - transitionDuration) / cycleDuration) * 100;
+const sceneCycleKeyframes = homeBackgroundPlaylist.length === 1
+  ? '@keyframes background-scene-cycle { from, to { opacity: 1; } }'
+  : `@keyframes background-scene-cycle {
+      0%, ${visibleUntil}% { opacity: 1; }
+      ${fadeOutAt}%, ${fadeInAt}% { opacity: 0; }
+      100% { opacity: 1; }
+    }`;
 ---
+
+<style is:global set:html={sceneCycleKeyframes}></style>
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-background" aria-hidden="true">
-    <div class="background-scene background-scene--4"></div>
-    <div class="background-scene background-scene--3"></div>
-    <div class="background-scene background-scene--2"></div>
+    {homeBackgroundPlaylist.map((sceneId, index) => (
+      <div
+        class="background-scene"
+        data-scene-id={sceneId}
+        style={`--scene-cycle-duration: ${cycleDuration}s; background-image: url('/img/home/backgrounds/${sceneId}-subject.webp'), url('/img/home/backgrounds/${sceneId}-background.webp'); animation-delay: ${-index * sceneDuration}s, ${-index * 2}s;`}
+      ></div>
+    ))}
     <canvas class="background-canvas"></canvas>
   </div>
 

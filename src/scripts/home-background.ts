@@ -1,3 +1,5 @@
+import { homeBackgroundPlaylist } from '../data/home-background-playlist';
+
 interface SceneImages {
   background: ImageBitmap;
   subject: ImageBitmap;
@@ -70,7 +72,7 @@ function initializeHomeBackground() {
     });
 
   if (gl) {
-      const playlist = [4, 3, 2];
+      const playlist = homeBackgroundPlaylist;
       const shaders: WebGLShader[] = [];
       const textures: WebGLTexture[] = [];
       const sceneCache = new Map<number, SceneImages>();
@@ -246,8 +248,8 @@ function initializeHomeBackground() {
       };
 
       const uploadCycle = (cycleIndex: number) => {
-        const currentId = playlist[cycleIndex % playlist.length];
-        const nextId = playlist[(cycleIndex + 1) % playlist.length];
+        const currentId = playlist[cycleIndex % playlist.length]!;
+        const nextId = playlist[(cycleIndex + 1) % playlist.length]!;
 
         void loadScene(currentId)
           .then((scene) => {
@@ -417,7 +419,7 @@ function initializeHomeBackground() {
           window.addEventListener('pagehide', dispose, { once: true });
 
           const firstScene = await loadScene(playlist[0]);
-          const secondScene = await loadScene(playlist[1]);
+          const secondScene = await loadScene(playlist[1] ?? playlist[0]);
           if (disposed) return;
           imageWidth = firstScene.background.width;
           imageHeight = firstScene.background.height;

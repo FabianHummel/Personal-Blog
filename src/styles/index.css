@@ -177,31 +177,19 @@ html {
         calc(var(--bg-x, 80%) + var(--offset-x, 0px) + var(--idle-offset-x, 0px)) calc(var(--bg-y, 0%) + var(--offset-y, 0px) + var(--idle-offset-y, 0px) + var(--parallax-offset, 0px)),
         calc(var(--bg-x, 80%) - var(--offset-x, 0px) - var(--idle-offset-x, 0px)) calc(var(--bg-y, 0%) - var(--offset-y, 0px) - var(--idle-offset-y, 0px));
     opacity: 0;
-    animation: background-scene-cycle 30s linear infinite, background-drift 8s ease-in-out infinite alternate;
+    animation: background-scene-cycle var(--scene-cycle-duration, 30s) linear infinite, background-drift 8s ease-in-out infinite alternate;
 }
 
-.background-scene--4 {
+.background-scene:not([data-scene-id='2']) {
     --bg-x: 65%;
     --bg-y: 50%;
     --bg-size: 40%;
-    background-image: url('/img/home/backgrounds/4-subject.webp'), url('/img/home/backgrounds/4-background.webp');
-    animation-delay: 0s, 0s;
 }
 
-.background-scene--3 {
-    --bg-x: 65%;
-    --bg-y: 50%;
-    --bg-size: 40%;
-    background-image: url('/img/home/backgrounds/3-subject.webp'), url('/img/home/backgrounds/3-background.webp');
-    animation-delay: -10s, -2s;
-}
-
-.background-scene--2 {
+.background-scene[data-scene-id='2'] {
     --bg-x: 65%;
     --bg-y: 30%;
     --bg-size: 45%;
-    background-image: url('/img/home/backgrounds/2-subject.webp'), url('/img/home/backgrounds/2-background.webp');
-    animation-delay: -20s, -4s;
 }
 
 .hero-title {
@@ -444,23 +432,6 @@ html {
 
     30% {
         transform: translateY(0.6rem);
-    }
-}
-
-@keyframes background-scene-cycle {
-
-    0%,
-    28% {
-        opacity: 1;
-    }
-
-    33%,
-    95% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
     }
 }
 
@@ -850,13 +821,12 @@ html {
         mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 20%) 15%, #000 40%);
     }
 
-    .background-scene--4,
-    .background-scene--3 {
+    .background-scene:not([data-scene-id='2']) {
         --bg-x: 65%;
         --bg-size: 40%;
     }
 
-    .background-scene--2 {
+    .background-scene[data-scene-id='2'] {
         --bg-x: 65%;
         --bg-size: 45%;
     }
@@ -879,13 +849,12 @@ html {
     }
 
 
-    .background-scene--4,
-    .background-scene--3 {
+    .background-scene:not([data-scene-id='2']) {
         --bg-x: 100%;
         --bg-size: 70%;
     }
 
-    .background-scene--2 {
+    .background-scene[data-scene-id='2'] {
         --bg-x: 150%;
         --bg-size: 90%;
     }
@@ -904,13 +873,12 @@ html {
     }
 
 
-    .background-scene--4,
-    .background-scene--3 {
+    .background-scene:not([data-scene-id='2']) {
         --bg-x: 80%;
         --bg-size: 50%;
     }
 
-    .background-scene--2 {
+    .background-scene[data-scene-id='2'] {
         --bg-x: 80%;
         --bg-size: 60%;
     }
@@ -948,14 +916,13 @@ html {
         line-height: 1.333333;
     }
 
-    .background-scene--4,
-    .background-scene--3 {
+    .background-scene:not([data-scene-id='2']) {
         --bg-size: 110%;
         --bg-x: 80%;
         --bg-y: 0%;
     }
 
-    .background-scene--2 {
+    .background-scene[data-scene-id='2'] {
         --bg-size: 130%;
         --bg-x: 100%;
         --bg-y: 20%;
@@ -982,12 +949,11 @@ html {
         animation: none;
     }
 
-    .background-scene--4 {
+    .background-scene:first-of-type {
         opacity: 1;
     }
 
-    .background-scene--3,
-    .background-scene--2 {
+    .background-scene:not(:first-of-type) {
         opacity: 0;
     }
 
