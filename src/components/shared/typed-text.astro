@@ -15,47 +15,54 @@ const characters = Array.from(text);
     <span
       class="typed-character"
       style={`--typing-delay: ${offset * 1000 + (index + 1) * delay}ms; --typing-range-start: ${(index / characters.length) * 100}%; --typing-range-end: ${((index + 1) / characters.length) * 100}%`}
-    >{character}</span>
+    >
+      <span class="typed-character__placeholder" aria-hidden="true">{character === ' ' ? '\u00a0' : character}</span>
+      <span class="typed-character__actual">{character}</span>
+    </span>
   ))}
 </span>
 
 <style>
   .typed-character {
+    position: relative;
+    display: inline-block;
+  }
+
+  .typed-character__placeholder {
+    color: var(--gray);
+  }
+
+  .typed-character__actual {
+    position: absolute;
+    inset: 0;
     color: var(--black);
-    visibility: visible;
-    animation: type-character 50ms steps(1, end) backwards;
+  }
+
+  .typed-text:not(.typed-text--on-intersect) .typed-character__actual,
+  .typed-text--on-intersect.is-visible .typed-character__actual {
+    animation: type-character 50ms steps(1, end) both;
     animation-delay: var(--typing-delay);
   }
 
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-    .typed-text--on-intersect {
-      display: inline-block;
-      view-timeline-name: --typed-text-view;
-      view-timeline-axis: block;
-    }
-
-    .typed-text--on-intersect .typed-character {
-      animation-delay: 0ms;
-      animation-timeline: --typed-text-view;
-      animation-range-start: entry var(--typing-range-start);
-      animation-range-end: entry var(--typing-range-end);
-    }
+  .typed-text--on-intersect.typed-text--observed:not(.is-visible) .typed-character__actual {
+    color: transparent;
   }
 
   @keyframes type-character {
     from {
-      visibility: hidden;
+      color: var(--gray);
     }
 
     to {
-      visibility: visible;
+      color: var(--black);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .typed-character {
+    .typed-text:not(.typed-text--on-intersect) .typed-character__actual,
+    .typed-text--on-intersect.is-visible .typed-character__actual,
+    .typed-text--on-intersect.typed-text--observed:not(.is-visible) .typed-character__actual {
       color: var(--black);
-      visibility: visible;
       animation: none;
     }
   }
