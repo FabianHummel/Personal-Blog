@@ -16,6 +16,8 @@ const { hideFooter = false } = Astro.props;
   <head>
     <ClientRouter fallback="swap" />
     <meta charset="utf-8" />
+    <link rel="preload" href="/font/bitmirror.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/font/spectral-regular.woff" as="font" type="font/woff" crossorigin />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="icon" href="/favicon.ico" />
 	<meta name="viewport" content="width=device-width, initial-scale=0.8" />
@@ -35,6 +37,8 @@ const { hideFooter = false } = Astro.props;
         import '../scripts/gallery-masonry';
         import '../scripts/theme-toggle';
         import '../scripts/windows-scrollbars';
+        import '../scripts/gallery-lightbox';
+        import '../scripts/book-mobile-layout';
       </script>
     </body>
 </html>

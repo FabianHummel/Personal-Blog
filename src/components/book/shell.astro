@@ -24,10 +24,6 @@ const { currentSlug, breadcrumbs, previous, next, isPdf = false } = Astro.props;
       <BookTree entries={bookTree} currentSlug={currentSlug} />
     </aside>
 
-    <aside class="book-mobile-sidebar" aria-label="Book contents">
-      <BookTree entries={bookTree} currentSlug={currentSlug} />
-    </aside>
-
     {isPdf ? (
       <slot />
     ) : (
@@ -71,5 +67,9 @@ const { currentSlug, breadcrumbs, previous, next, isPdf = false } = Astro.props;
           <Footer class="book-content-footer" />
       </div>
     )}
+
+    <aside class="book-mobile-sidebar" aria-label="Book contents">
+      <BookTree entries={bookTree} currentSlug={currentSlug} />
+    </aside>
   </div>
 </Main>

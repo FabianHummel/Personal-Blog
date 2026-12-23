@@ -21,8 +21,9 @@ const characters = Array.from(text);
 
 <style>
   .typed-character {
-    color: var(--light);
-    animation: type-character 1ms steps(1, end) forwards;
+    color: var(--black);
+    visibility: visible;
+    animation: type-character 50ms steps(1, end) backwards;
     animation-delay: var(--typing-delay);
   }
 
@@ -42,14 +43,19 @@ const characters = Array.from(text);
   }
 
   @keyframes type-character {
+    from {
+      visibility: hidden;
+    }
+
     to {
-      color: var(--black);
+      visibility: visible;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .typed-character {
       color: var(--black);
+      visibility: visible;
       animation: none;
     }
   }

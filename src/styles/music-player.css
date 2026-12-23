@@ -182,19 +182,28 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .music-progress-range::-webkit-slider-thumb,
+    .music-progress-range::-webkit-slider-thumb {
+        background-image: url('/img/music/knob-dark.png');
+    }
+
     .music-progress-range::-moz-range-thumb {
         background-image: url('/img/music/knob-dark.png');
     }
 }
 
-html:has(#theme-toggle:checked) .music-progress-range::-webkit-slider-thumb,
+html:has(#theme-toggle:checked) .music-progress-range::-webkit-slider-thumb {
+    background-image: url('/img/music/knob-dark.png');
+}
+
 html:has(#theme-toggle:checked) .music-progress-range::-moz-range-thumb {
     background-image: url('/img/music/knob-dark.png');
 }
 
 @media (prefers-color-scheme: dark) {
-    html:has(#theme-toggle:checked) .music-progress-range::-webkit-slider-thumb,
+    html:has(#theme-toggle:checked) .music-progress-range::-webkit-slider-thumb {
+        background-image: url('/img/music/knob.png');
+    }
+
     html:has(#theme-toggle:checked) .music-progress-range::-moz-range-thumb {
         background-image: url('/img/music/knob.png');
     }
