@@ -255,7 +255,6 @@ html {
 }
 
 .hero-decoration,
-.chapter-decoration,
 .more-about-line,
 .more-about-circle {
     display: none;
@@ -673,8 +672,7 @@ html {
         align-self: flex-start;
     }
 
-    .hero-decoration,
-    .chapter-decoration {
+    .hero-decoration {
         position: absolute;
         z-index: 2;
         inset: 0;

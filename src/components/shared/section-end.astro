@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+  line?: boolean;
+  desktopOnly?: boolean;
+}
+
+const { class: className, line = true, desktopOnly = true } = Astro.props;
+---
+
+<section class:list={['section-end', { 'section-end--desktop-only': desktopOnly }, className]} aria-hidden="true">
+  {line && <span class="section-end__line"></span>}
+  <span class="section-end__circle"></span>
+</section>

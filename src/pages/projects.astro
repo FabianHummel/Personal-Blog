@@ -3,6 +3,7 @@ import Main from "../layouts/main.astro";
 import Featured from "../components/projects/featured.astro";
 import Project from "../components/projects/project.astro";
 import Hero from "../components/shared/hero.astro";
+import SectionEnd from "../components/shared/section-end.astro";
 import "../styles/hero.css";
 import { projectItems } from "../data/projects";
 import "../styles/projects.css";
@@ -21,9 +22,6 @@ import "../styles/projects.css";
             <Project project={project} index={index} />
         ))}
 
-        <section class="projects-end" aria-hidden="true">
-            <span class="styling projects-end-line"></span>
-            <span class="styling projects-end-circle"></span>
-        </section>
+        <SectionEnd />
     </div>
 </Main>

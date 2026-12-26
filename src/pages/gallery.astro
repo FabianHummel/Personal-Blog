@@ -2,6 +2,7 @@
 import Main from "../layouts/main.astro";
 import GalleryLightbox from "../components/gallery/gallery-lightbox.astro";
 import GallerySection from "../components/gallery/gallery-section.astro";
+import SectionEnd from "../components/shared/section-end.astro";
 import Hero from "../components/shared/hero.astro";
 import "../styles/hero.css";
 import { galleryData } from "../data/gallery";
@@ -130,10 +131,7 @@ const allImages = Object.values(galleryData).flat();
             </p>
         </GallerySection>
 
-        <section class="gallery-end" aria-hidden="true">
-            <span class="gallery-intro-line gallery-end-line"></span>
-            <span class="gallery-end-circle"></span>
-        </section>
+        <SectionEnd />
 
         <GalleryLightbox images={allImages} />
     </div>

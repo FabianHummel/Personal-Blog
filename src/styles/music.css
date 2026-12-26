@@ -18,11 +18,6 @@
     text-align: justify;
 }
 
-.music-chapter-decoration {
-    display: none;
-    text-transform: lowercase;
-}
-
 .music-warning {
     display: flex;
     align-items: center;
@@ -176,29 +171,6 @@
     transform: translateX(-50%);
 }
 
-.music-end {
-    position: relative;
-    height: 5rem;
-}
-
-.music-decoration-circle {
-    position: absolute;
-    left: 4rem;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
-    background: var(--decoration-gray);
-    transform: translateX(-50%);
-}
-
-.music-decoration-circle--start {
-    top: 0;
-}
-
-.music-decoration-circle--end {
-    top: 100%;
-}
-
 @media (max-width: 639px) {
     .music-track-controls {
         gap: 1.5rem;
@@ -261,65 +233,6 @@
         padding-inline: 9rem;
     }
 
-    .music-chapter-decoration {
-        position: absolute;
-        z-index: 2;
-        inset: 0;
-        display: block;
-        color: var(--decoration-gray);
-        fill: var(--decoration-gray);
-        font-family: var(--font-main);
-        font-size: 1.5rem;
-        pointer-events: none;
-        text-transform: lowercase;
-    }
-
-    .music-decoration-label {
-        position: absolute;
-        top: 5rem;
-        left: 1.25rem;
-        writing-mode: vertical-lr;
-        white-space: nowrap;
-        transform: translateX(-50%) rotate(180deg);
-    }
-
-    .music-decoration-vertical {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 4rem;
-        width: 0.25rem;
-        background: var(--decoration-gray);
-        transform: translateX(-50%);
-    }
-
-    .music-decoration-circle {
-        left: 4rem;
-    }
-
-    .music-decoration-dashed-line {
-        position: absolute;
-        left: 3rem;
-        display: block;
-        fill: none;
-        stroke: var(--decoration-gray);
-        transform: translateX(-50%);
-    }
-
-    .music-decoration-dashed-line line {
-        stroke-dashoffset: 16;
-        animation: music-dash-scroll 1s linear infinite;
-    }
-
-    .music-decoration-arrow {
-        position: absolute;
-        left: 5rem;
-        width: 5px;
-        height: 6px;
-        fill: var(--decoration-gray);
-        transform: translateX(-50%) scale(3);
-    }
-
     .music-track {
         padding-inline: 9rem;
     }
@@ -339,17 +252,7 @@
     }
 }
 
-@keyframes music-dash-scroll {
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .music-decoration-dashed-line line {
-        animation: none;
-    }
-
     .music-waveform-bar::after {
         transition: none;
     }

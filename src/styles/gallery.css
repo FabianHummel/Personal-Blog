@@ -5,7 +5,6 @@
     grid-template-rows: auto auto;
     padding: 2.5rem 1.5rem;
 }
-
 .gallery-description {
     display: flex;
     flex-direction: column;
@@ -45,84 +44,6 @@
 
 .gallery-grid--balanced {
     overflow: hidden;
-}
-
-.gallery-mark {
-    position: absolute;
-    z-index: 1;
-    display: none;
-    color: var(--decoration-gray);
-    fill: var(--decoration-gray);
-    stroke: var(--decoration-gray);
-    font-family: var(--font-main);
-    font-size: 1.5rem;
-    text-transform: lowercase;
-    pointer-events: none;
-}
-
-.gallery-label {
-    left: 1.25rem;
-    writing-mode: vertical-lr;
-    transform: rotate(180deg);
-    white-space: nowrap;
-}
-
-.gallery-vertical {
-    left: 4rem;
-    width: 0.25rem;
-    height: 100%;
-    background: var(--decoration-gray);
-    translate: -50% 0;
-}
-
-.gallery-circle {
-    left: 4rem;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
-    background: var(--decoration-gray);
-    translate: -50% 0;
-}
-
-.gallery-dashed-line {
-    left: 3rem;
-    fill: none;
-    transform: translateX(-50%);
-}
-
-.gallery-dashed-line line {
-    stroke-dashoffset: 16;
-    animation: gallery-line-scroll 1s linear infinite;
-}
-
-.gallery-arrow {
-    left: 5rem;
-    width: 5px;
-    height: 6px;
-    stroke: none;
-    transform: translateX(-50%) scale(3);
-}
-
-.gallery-end {
-    position: relative;
-    height: 5rem;
-}
-
-.gallery-end-line {
-    top: 0;
-    height: 1rem;
-}
-
-.gallery-end-circle {
-    position: absolute;
-    top: 0;
-    left: 4rem;
-    display: none;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
-    background: var(--decoration-gray);
-    translate: -50% 0;
 }
 
 .gallery-lightbox {
@@ -216,12 +137,6 @@ body:has(.gallery-lightbox:target) {
     overflow: hidden;
 }
 
-@keyframes gallery-line-scroll {
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
 @media (min-width: 768px) {
     .gallery-section {
         column-gap: 5rem;
@@ -231,9 +146,7 @@ body:has(.gallery-lightbox:target) {
 
 @media (min-width: 1024px) {
 
-    .gallery-intro-line,
-    .gallery-mark,
-    .gallery-end-circle {
+    .gallery-intro-line {
         display: block;
     }
 
@@ -257,11 +170,5 @@ body:has(.gallery-lightbox:target) {
     .gallery-nav {
         min-height: 4rem;
         padding: 1rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .gallery-dashed-line line {
-        animation: none;
     }
 }

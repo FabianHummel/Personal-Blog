@@ -4,6 +4,7 @@ import MusicChapter from "../components/music/chapter.astro";
 import MusicTrack from "../components/music/track.astro";
 import PixelImage from "../components/pixel-image.astro";
 import Hero from "../components/shared/hero.astro";
+import SectionEnd from "../components/shared/section-end.astro";
 import "../styles/hero.css";
 import music from "../data/music.json";
 import "../styles/music.css";
@@ -95,8 +96,6 @@ import "../styles/music.css";
             ))}
         </section>
 
-        <section class="music-end" aria-hidden="true">
-            <span class="music-decoration-circle"></span>
-        </section>
+        <SectionEnd line={false} desktopOnly={false} />
     </div>
 </Main>

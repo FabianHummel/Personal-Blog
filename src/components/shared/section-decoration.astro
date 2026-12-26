@@ -1,0 +1,51 @@
+---
+interface Props {
+  label: string;
+  labelTop?: string;
+  centerLabel?: boolean;
+  circles?: string[];
+  lines?: { top: string; height: number }[];
+  arrows?: string[];
+  class?: string;
+  endpoints?: boolean;
+}
+
+const {
+  label,
+  labelTop = '5rem',
+  centerLabel = true,
+  circles = [],
+  lines = [],
+  arrows = [],
+  class: className,
+  endpoints = false,
+} = Astro.props;
+---
+
+<div class:list={['section-decoration', className]} aria-hidden="true">
+  <span class:list={['section-decoration__label', { 'section-decoration__label--uncentered': !centerLabel }]} style={`top: ${labelTop}`}>{label}</span>
+  <span class="section-decoration__vertical"></span>
+  {circles.map((top) => <span class="section-decoration__circle" style={`top: ${top}`}></span>)}
+  {lines.map(({ top, height }) => (
+    <svg
+      class="section-decoration__dashed-line"
+      width="4"
+      height={height}
+      viewBox={`0 0 4 ${height}`}
+      style={`top: ${top}`}
+    >
+      <line x1="0" y1="0" x2="0" y2={height} stroke-width="8" stroke-dasharray="8 8" />
+    </svg>
+  ))}
+  {arrows.map((top) => (
+    <svg class="section-decoration__arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" style={`top: ${top}`}>
+      <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
+    </svg>
+  ))}
+  {endpoints && (
+    <>
+      <span class="section-decoration__circle section-decoration__circle--start"></span>
+      <span class="section-decoration__circle section-decoration__circle--end"></span>
+    </>
+  )}
+</div>

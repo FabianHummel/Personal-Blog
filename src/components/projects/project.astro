@@ -1,5 +1,6 @@
 ---
 import type { ProjectItem } from '../../data/projects';
+import SectionDecoration from '../shared/section-decoration.astro';
 
 interface Props {
   project: ProjectItem;
@@ -72,19 +73,11 @@ const binary = Array.from({ length: 10 }, (_, digit) =>
     />
   )}
 
-  <span class="project-mark project-decoration-label">0.{index + 2} {project.title}</span>
-  <span class="project-mark project-decoration-vertical"></span>
-  <span class="project-mark project-decoration-circle" style="top: 30%"></span>
-  <svg
-    class="project-mark project-decoration-dashed-line"
-    width="4"
-    height={decorationHeight}
-    viewBox={`0 0 4 ${decorationHeight}`}
-    aria-hidden="true"
-  >
-    <line x1="0" y1="0" x2="0" y2={decorationHeight} stroke-width="8" stroke-dasharray="8 8" />
-  </svg>
-  <svg class="project-mark project-decoration-arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-  </svg>
+  <SectionDecoration
+    label={`0.${index + 2} ${project.title}`}
+    labelTop="2.5rem"
+    circles={['30%']}
+    lines={[{ top: '40%', height: decorationHeight }]}
+    arrows={['80%']}
+  />
 </section>

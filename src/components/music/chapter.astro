@@ -1,5 +1,6 @@
 ---
 import TypedText from '../shared/typed-text.astro';
+import SectionDecoration from '../shared/section-decoration.astro';
 
 interface Props {
   id: string;
@@ -20,21 +21,11 @@ const { id, title, label, circles, lines, arrows } = Astro.props;
   <div class="music-chapter-copy">
     <slot />
   </div>
-  <div class="music-chapter-decoration" aria-hidden="true">
-    <span class="music-decoration-label">{label}</span>
-    <span class="music-decoration-vertical"></span>
-    {circles.map((top) => <span class="music-decoration-circle" style={`top: ${top}`}></span>)}
-    {lines.map(({ top, height }) => (
-      <svg class="music-decoration-dashed-line" width="4" height={height} viewBox={`0 0 4 ${height}`} style={`top: ${top}`}>
-        <line x1="0" y1="0" x2="0" y2={height} stroke-width="8" stroke-dasharray="8 8" />
-      </svg>
-    ))}
-    {arrows.map((top) => (
-      <svg class="music-decoration-arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" style={`top: ${top}`}>
-        <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-      </svg>
-    ))}
-    <span class="music-decoration-circle music-decoration-circle--start"></span>
-    <span class="music-decoration-circle music-decoration-circle--end"></span>
-  </div>
+  <SectionDecoration
+    label={label}
+    circles={circles}
+    lines={lines}
+    arrows={arrows}
+    endpoints
+  />
 </section>

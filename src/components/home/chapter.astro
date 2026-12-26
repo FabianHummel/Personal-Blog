@@ -1,5 +1,6 @@
 ---
 import TypedText from '../shared/typed-text.astro';
+import SectionDecoration from '../shared/section-decoration.astro';
 
 type DecorationName = 'about' | 'school' | 'employment';
 
@@ -56,21 +57,11 @@ const ornament = decorations[decoration];
     <slot />
   </div>
   <slot name="graphic" />
-  <div class="chapter-decoration" aria-hidden="true">
-    <span class="decoration-label" style={`top: ${ornament.labelTop}`}>{ornament.label}</span>
-    <span class="decoration-vertical"></span>
-    {ornament.circles.map((top) => <span class="decoration-circle" style={`top: ${top}`}></span>)}
-    {ornament.lines.map(({ top, height }) => (
-      <svg class="decoration-dashed-line" width="4" height={height} viewBox={`0 0 4 ${height}`} style={`top: ${top}`}>
-        <title>Line (design)</title>
-        <line x1="0" y1="0" x2="0" y2={height} stroke-width="8" stroke-dasharray="8 8" />
-      </svg>
-    ))}
-    {ornament.arrows.map((top) => (
-      <svg class="decoration-arrow" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg" style={`top: ${top}`}>
-        <title>Down-pointing arrow (design)</title>
-        <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-      </svg>
-    ))}
-  </div>
+  <SectionDecoration
+    label={ornament.label}
+    labelTop={ornament.labelTop}
+    circles={ornament.circles}
+    lines={ornament.lines}
+    arrows={ornament.arrows}
+  />
 </section>
