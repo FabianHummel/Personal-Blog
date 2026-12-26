@@ -1,69 +1,103 @@
 ---
 interface Props {
-  text: string;
-  delay?: number;
-  offset?: number;
-  onIntersect?: boolean;
+    text: string;
+    delay?: number;
+    offset?: number;
+    onIntersect?: boolean;
 }
 
-const { text, delay = 50, offset = 0, onIntersect = false } = Astro.props;
-const characters = Array.from(text);
+const { text, delay = 39, offset = 0, onIntersect = false } = Astro.props;
+const words = text.split(" ");
 ---
 
-<span class:list={['typed-text', { 'typed-text--on-intersect': onIntersect }]}>
-  {characters.map((character, index) => (
-    <span
-      class="typed-character"
-      style={`--typing-delay: ${offset * 1000 + (index + 1) * delay}ms; --typing-range-start: ${(index / characters.length) * 100}%; --typing-range-end: ${((index + 1) / characters.length) * 100}%`}
-    >
-      <span class="typed-character__placeholder" aria-hidden="true">{character === ' ' ? '\u00a0' : character}</span>
-      <span class="typed-character__actual">{character}</span>
-    </span>
-  ))}
+<span class:list={["typed-text", { "typed-text--on-intersect": onIntersect }]}>
+    {words.map((word, wordIndex) => (
+        <>
+            <span class="typed-word">
+                {Array.from(word).map((character, charIndex) => {
+                    // Calculate the global character index for delay
+                    const index =
+                        words.slice(0, wordIndex).join("").length +
+                        wordIndex +
+                        charIndex;
+                    return (
+                        <span
+                            class="typed-character"
+                            style={`--typing-delay: ${offset * 1000 + (index + 1) * delay}ms;`}
+                        >
+                            <span
+                                class="typed-character__placeholder"
+                                aria-hidden="true"
+                            >
+                                {character}
+                            </span>
+                            <span class="typed-character__actual">
+                                {character}
+                            </span>
+                        </span>
+                    );
+                })}
+            </span>
+            {wordIndex < words.length - 1 && " "}
+        </>
+    ))}
 </span>
 
 <style>
-  .typed-character {
-    position: relative;
-    display: inline-block;
-  }
-
-  .typed-character__placeholder {
-    color: var(--gray);
-  }
-
-  .typed-character__actual {
-    position: absolute;
-    inset: 0;
-    color: var(--black);
-  }
-
-  .typed-text:not(.typed-text--on-intersect) .typed-character__actual,
-  .typed-text--on-intersect.is-visible .typed-character__actual {
-    animation: type-character 50ms steps(1, end) both;
-    animation-delay: var(--typing-delay);
-  }
-
-  .typed-text--on-intersect.typed-text--observed:not(.is-visible) .typed-character__actual {
-    color: transparent;
-  }
-
-  @keyframes type-character {
-    from {
-      color: var(--gray);
+    .typed-text {
+        display: flex;
+        column-gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
-    to {
-      color: var(--black);
+    .typed-word {
+        display: inline;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
+    .typed-character {
+        position: relative;
+        display: inline-block;
+    }
+
+    .typed-character__placeholder {
+        color: var(--gray);
+    }
+
+    .typed-character__actual {
+        position: absolute;
+        inset: 0;
+        color: var(--black);
+    }
+
     .typed-text:not(.typed-text--on-intersect) .typed-character__actual,
-    .typed-text--on-intersect.is-visible .typed-character__actual,
-    .typed-text--on-intersect.typed-text--observed:not(.is-visible) .typed-character__actual {
-      color: var(--black);
-      animation: none;
+    .typed-text--on-intersect.is-visible .typed-character__actual {
+        animation: type-character 50ms steps(1, end) both;
+        animation-delay: var(--typing-delay);
     }
-  }
+
+    .typed-text--on-intersect.typed-text--observed:not(.is-visible)
+        .typed-character__actual {
+        color: transparent;
+    }
+
+    @keyframes type-character {
+        from {
+            color: var(--gray);
+        }
+
+        to {
+            color: var(--black);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .typed-text:not(.typed-text--on-intersect) .typed-character__actual,
+        .typed-text--on-intersect.is-visible .typed-character__actual,
+        .typed-text--on-intersect.typed-text--observed:not(.is-visible)
+            .typed-character__actual {
+            color: var(--black);
+            animation: none;
+        }
+    }
 </style>

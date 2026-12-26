@@ -68,16 +68,6 @@
     text-align: left;
 }
 
-.projects-intro {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    padding: 13rem 1.25rem 9rem;
-}
-
 .projects-title,
 .projects-subtitle {
     padding-inline: 1.25rem;
@@ -102,32 +92,12 @@
     translate: -50% 0;
 }
 
-.projects-intro-line {
-    bottom: 0;
-    left: 4rem;
-    width: 0.25rem;
-    height: 10rem;
-    background: var(--decoration-gray);
-}
-
-.projects-intro-label {
-    bottom: 2rem;
-    left: 1.25rem;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-}
-
-.projects-intro-circle,
 .projects-end-circle {
     left: 4rem;
     width: 1rem;
     height: 1rem;
     border-radius: 50%;
     background: var(--decoration-gray);
-}
-
-.projects-intro-circle {
-    bottom: 10rem;
 }
 
 .project-section {

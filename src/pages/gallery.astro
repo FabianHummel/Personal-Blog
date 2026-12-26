@@ -1,73 +1,140 @@
 ---
-import Main from '../layouts/main.astro';
-import GalleryLightbox from '../components/gallery/gallery-lightbox.astro';
-import GallerySection from '../components/gallery/gallery-section.astro';
-import TypedText from '../components/shared/typed-text.astro';
-import { galleryData } from '../data/gallery';
-import '../styles/gallery.css';
+import Main from "../layouts/main.astro";
+import GalleryLightbox from "../components/gallery/gallery-lightbox.astro";
+import GallerySection from "../components/gallery/gallery-section.astro";
+import Hero from "../components/shared/hero.astro";
+import "../styles/hero.css";
+import { galleryData } from "../data/gallery";
+import "../styles/gallery.css";
 
 const allImages = Object.values(galleryData).flat();
 ---
 
 <Main>
-  <div id="gallery-page">
-    <section class="gallery-intro">
-      <h1 class="gallery-title"><TypedText text="Art Gallery" /></h1>
-      <p class="gallery-intro-copy">
-        I may not draw every day, but every piece brings me joy. And what's possibly better than sharing this feeling?
-        <br /><br />
-        <i>♡ mostly for my fur-loving people ♡</i>
-      </p>
-      <span class="gallery-intro-line"></span>
-    </section>
+    <div id="gallery-page">
+        <Hero
+            title="Art Gallery"
+            subtitle={
+                <span>
+                    I may not draw every day, but every piece brings me joy. And
+                    what's possibly better than sharing this feeling?
+                    <br />
+                    <br />
+                    <i>♡ mostly for my fur-loving people ♡</i>
+                </span>
+            }
+        />
 
-    <GallerySection
-      id="old-art-book"
-      images={galleryData['old-art-book']}
-      startIndex={0}
-      label="0.1 First attempts at art"
-      circles={[-13, 30]}
-      lines={[{ top: 30, height: 200 }]}
-      arrows={[80, 20]}
-    >
-      <p>Even as a young boy, I was very drawn to art and quickly began creating art on my own, which makes sense because I was surrounded by a very creative and talented family - my mother loved to paint on canvases, my sister was fenomenal with traditional pencil art and my father... <i>well</i>, he discovered painting mini-figures many years later, at which he actually is incredibly talented as well.</p>
-      <p>Speaking of my older sister, when we were in the age of 10 and 14, we would often sit at the table together and draw pencil art, at which I had gotten pretty good, <i>even though most of the motifs were blatantly copied from the internet, but whatever...</i> Unfortunately, I lost my old sketchbook where I drew my very first things, so the pictures below were created a little later when I already kind of knew what I was doing:</p>
-    </GallerySection>
+        <GallerySection
+            id="old-art-book"
+            images={galleryData["old-art-book"]}
+            startIndex={0}
+            label="0.1 First attempts at art"
+            circles={[0, 30]}
+            lines={[{ top: 30, height: 200 }]}
+            arrows={[80, 20]}
+        >
+            <p>
+                Even as a young boy, I was very drawn to art and quickly began
+                creating art on my own, which makes sense because I was
+                surrounded by a very creative and talented family - my mother
+                loved to paint on canvases, my sister was fenomenal with
+                traditional pencil art and my father... <i>well</i>, he
+                discovered painting mini-figures many years later, at which he
+                actually is incredibly talented as well.
+            </p>
+            <p>
+                Speaking of my older sister, when we were in the age of 10 and
+                14, we would often sit at the table together and draw pencil
+                art, at which I had gotten pretty good,{" "}
+                <i>
+                    even though most of the motifs were blatantly copied from
+                    the internet, but whatever...
+                </i>{" "}
+                Unfortunately, I lost my old sketchbook where I drew my very
+                first things, so the pictures below were created a little later
+                when I already kind of knew what I was doing:
+            </p>
+        </GallerySection>
 
-    <GallerySection
-      id="sketchbook"
-      images={galleryData.sketchbook}
-      startIndex={galleryData['old-art-book'].length}
-      label="0.2 Anime Sketches"
-      circles={[20, 50]}
-      lines={[{ top: 30, height: 150 }]}
-      arrows={[80]}
-      wide
-    >
-      <p>As I grew older, I (obviously) started to consume content on social media and soon got interested in anime/manga-styled art, even though I never watched any real anime at this point - I was just there for the art, but I wagely remember being <i>reeeallly</i> into <i>Angel Devil</i> from <i>Chainsaw Man</i>.</p>
-      <p>I also never tried to draw a fully fleshed out picture with color, but rather sticked with lead pencils instead - I don't know why, but quick sketches were everything I needed at the time. However, I think the improvement is very noticable, even though I didn't draw anything for four years straight. I started to experiment with shading and lighting, but the proportions were still off most of the time.</p>
-    </GallerySection>
+        <GallerySection
+            id="sketchbook"
+            images={galleryData.sketchbook}
+            startIndex={galleryData["old-art-book"].length}
+            label="0.2 Anime Sketches"
+            circles={[20, 50]}
+            lines={[{ top: 30, height: 150 }]}
+            arrows={[80]}
+            wide
+        >
+            <p>
+                As I grew older, I (obviously) started to consume content on
+                social media and soon got interested in anime/manga-styled art,
+                even though I never watched any real anime at this point - I was
+                just there for the art, but I wagely remember being{" "}
+                <i>reeeallly</i> into <i>Angel Devil</i> from{" "}
+                <i>Chainsaw Man</i>.
+            </p>
+            <p>
+                I also never tried to draw a fully fleshed out picture with
+                color, but rather sticked with lead pencils instead - I don't
+                know why, but quick sketches were everything I needed at the
+                time. However, I think the improvement is very noticable, even
+                though I didn't draw anything for four years straight. I started
+                to experiment with shading and lighting, but the proportions
+                were still off most of the time.
+            </p>
+        </GallerySection>
 
-    <GallerySection
-      id="furry-art"
-      images={galleryData['furry-art']}
-      startIndex={galleryData['old-art-book'].length + galleryData.sketchbook.length}
-      label="0.3 Furries"
-      circles={[20]}
-      lines={[{ top: 30, height: 150 }, { top: 60, height: 100 }]}
-      arrows={[10, 30, 80]}
-      wide
-    >
-      <p>After taking a long break again, I grew <b>EVEN</b> older (19 now) and consumed <b>EVEN MORE</b> content on social media <i>(I know, not very healthy, but I try my best to keep an eye on it...)</i> and <i>reaaaallly</i> got into Furry art, because it's very emotionally and artistically expressive and helped me through a pretty deep down-phase of my life.</p>
-      <p>Sadly, this topic is still very controversial in our society and it was fairly hard to get over myself and explain my hobby to the people I know and love, but they eventually let it slide and are very chill about it now. — <i>Shoutout to my friends!!! Love you! ♡</i></p>
-      <p>From an artistic perspective, you can't say I didn't improve a lot since the last time. Taking <b>LONG</b> breaks <i>(and I mean years)</i> seems to help a lot and this was the first time I am actually really proud of what I accomplished here. I also upgraded to a toned gray sketchbook from Strathmore - it's such a different feeling and drawing gets so rewarding!</p>
-    </GallerySection>
+        <GallerySection
+            id="furry-art"
+            images={galleryData["furry-art"]}
+            startIndex={
+                galleryData["old-art-book"].length +
+                galleryData.sketchbook.length
+            }
+            label="0.3 Furries"
+            circles={[20]}
+            lines={[
+                { top: 30, height: 150 },
+                { top: 60, height: 100 },
+            ]}
+            arrows={[10, 30, 80]}
+            wide
+        >
+            <p>
+                After taking a long break again, I grew <b>EVEN</b> older (19
+                now) and consumed <b>EVEN MORE</b> content on social media{" "}
+                <i>
+                    (I know, not very healthy, but I try my best to keep an eye
+                    on it...)
+                </i>{" "}
+                and <i>reaaaallly</i> got into Furry art, because it's very
+                emotionally and artistically expressive and helped me through a
+                pretty deep down-phase of my life.
+            </p>
+            <p>
+                Sadly, this topic is still very controversial in our society and
+                it was fairly hard to get over myself and explain my hobby to
+                the people I know and love, but they eventually let it slide and
+                are very chill about it now. —{" "}
+                <i>Shoutout to my friends!!! Love you! ♡</i>
+            </p>
+            <p>
+                From an artistic perspective, you can't say I didn't improve a
+                lot since the last time. Taking <b>LONG</b> breaks{" "}
+                <i>(and I mean years)</i> seems to help a lot and this was the
+                first time I am actually really proud of what I accomplished
+                here. I also upgraded to a toned gray sketchbook from Strathmore
+                - it's such a different feeling and drawing gets so rewarding!
+            </p>
+        </GallerySection>
 
-    <section class="gallery-end" aria-hidden="true">
-      <span class="gallery-intro-line gallery-end-line"></span>
-      <span class="gallery-end-circle"></span>
-    </section>
+        <section class="gallery-end" aria-hidden="true">
+            <span class="gallery-intro-line gallery-end-line"></span>
+            <span class="gallery-end-circle"></span>
+        </section>
 
-    <GalleryLightbox images={allImages} />
-  </div>
+        <GalleryLightbox images={allImages} />
+    </div>
 </Main>

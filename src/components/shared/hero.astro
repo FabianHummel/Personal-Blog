@@ -1,0 +1,18 @@
+---
+// src/components/shared/hero/Hero.astro
+import TypedText from "./typed-text.astro";
+
+interface Props {
+    title: string;
+    subtitle: string;
+}
+
+const { title, subtitle } = Astro.props as Props;
+---
+
+<section class="hero">
+    <h1 class="hero-title">
+        <TypedText text={title} />
+    </h1>
+    <p class="hero-subtitle">{subtitle}</p>
+</section>

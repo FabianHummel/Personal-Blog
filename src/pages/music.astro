@@ -1,66 +1,102 @@
 ---
-import Main from '../layouts/main.astro';
-import MusicChapter from '../components/music/chapter.astro';
-import MusicTrack from '../components/music/track.astro';
-import PixelImage from '../components/pixel-image.astro';
-import TypedText from '../components/shared/typed-text.astro';
-import music from '../data/music.json';
-import '../styles/music.css';
+import Main from "../layouts/main.astro";
+import MusicChapter from "../components/music/chapter.astro";
+import MusicTrack from "../components/music/track.astro";
+import PixelImage from "../components/pixel-image.astro";
+import Hero from "../components/shared/hero.astro";
+import "../styles/hero.css";
+import music from "../data/music.json";
+import "../styles/music.css";
 ---
 
 <Main>
-  <div id="music-page">
-    <section class="music-hero">
-      <h1 class="music-hero-title"><TypedText text="~ Music I made ~" /></h1>
-      <p class="music-hero-subtitle">Use headphones for the best<br /> experience - Enjoy!</p>
-    </section>
+    <div id="music-page">
+        <Hero
+            title="~ Music I made ~"
+            subtitle={
+                <span>
+                    Use headphones for the best experience.
+                    <br />
+                    Enjoy!
+                </span>
+            }
+        />
 
-    <MusicChapter
-      id="how-i-got-to-making-music"
-      title="How I got to making music"
-      label="0.1 Music"
-      circles={['30%']}
-      lines={[{ top: '40%', height: 100 }]}
-      arrows={['80%']}
-    >
-      <p>It all started with 10 year old me playing the first notes on my new guitar. Ever since, I loved creating my own melodies. When I got older, I more and more fell in love with synthwave music. I wanted to create my own music in that style, but I was very uncreative and inexperienced at that time.</p>
-    </MusicChapter>
+        <MusicChapter
+            id="how-i-got-to-making-music"
+            title="How I got to making music"
+            label="0.1 Music"
+            circles={["30%"]}
+            lines={[{ top: "40%", height: 100 }]}
+            arrows={["80%"]}
+        >
+            <p>
+                It all started with 10 year old me playing the first notes on my
+                new guitar. Ever since, I loved creating my own melodies. When I
+                got older, I more and more fell in love with synthwave music. I
+                wanted to create my own music in that style, but I was very
+                uncreative and inexperienced at that time.
+            </p>
+        </MusicChapter>
 
-    <MusicChapter
-      id="music-for-games"
-      title="Music for games"
-      label="0.2 Music for games"
-      circles={['60%']}
-      lines={[{ top: '70%', height: 150 }]}
-      arrows={['40%']}
-    >
-      <p>When my obsession with video games programming kicked in, I then had a goal of making simple tracks for my games. That's when I found out about Beepbox, a free online tool that allows me to create music with a simple interface. It's relatively easy to get familiar with, perfect for beginners like me.</p>
-    </MusicChapter>
+        <MusicChapter
+            id="music-for-games"
+            title="Music for games"
+            label="0.2 Music for games"
+            circles={["60%"]}
+            lines={[{ top: "70%", height: 150 }]}
+            arrows={["40%"]}
+        >
+            <p>
+                When my obsession with video games programming kicked in, I then
+                had a goal of making simple tracks for my games. That's when I
+                found out about Beepbox, a free online tool that allows me to
+                create music with a simple interface. It's relatively easy to
+                get familiar with, perfect for beginners like me.
+            </p>
+        </MusicChapter>
 
-    <MusicChapter
-      id="my-very-own-music-player"
-      title="My very own Music Player"
-      label="0.3 Music Player"
-      circles={['40%']}
-      lines={[{ top: '80%', height: 200 }]}
-      arrows={['50%', '150%']}
-    >
-      <p>The songs listed below are some of the better ones I created. You can directly listen to them by clicking on the play button beneath the song title. Scrub through the track by dragging the waveform to the desired place. Have fun!</p>
-    </MusicChapter>
+        <MusicChapter
+            id="my-very-own-music-player"
+            title="My very own Music Player"
+            label="0.3 Music Player"
+            circles={["40%"]}
+            lines={[{ top: "80%", height: 200 }]}
+            arrows={["50%", "150%"]}
+        >
+            <p>
+                The songs listed below are some of the better ones I created.
+                You can directly listen to them by clicking on the play button
+                beneath the song title. Scrub through the track by dragging the
+                waveform to the desired place. Have fun!
+            </p>
+        </MusicChapter>
 
-    <noscript>
-      <aside class="music-warning" aria-label="Music player warning">
-        <PixelImage class="music-warning-icon" src="/img/music/noscript.png" w={5} h={5} scale={6} alt="" />
-        <p>The music player doesn't work without JavaScript. Playback controls are disabled.</p>
-      </aside>
-    </noscript>
+        <noscript>
+            <aside class="music-warning" aria-label="Music player warning">
+                <PixelImage
+                    class="music-warning-icon"
+                    src="/img/music/noscript.png"
+                    w={5}
+                    h={5}
+                    scale={6}
+                    alt=""
+                />
+                <p>
+                    The music player doesn't work without JavaScript. Playback
+                    controls are disabled.
+                </p>
+            </aside>
+        </noscript>
 
-    <section class="music-track-list" aria-label="Songs">
-      {music.map((track, index) => <MusicTrack track={track} index={index} />)}
-    </section>
+        <section class="music-track-list" aria-label="Songs">
+            {music.map((track, index) => (
+                <MusicTrack track={track} index={index} />
+            ))}
+        </section>
 
-    <section class="music-end" aria-hidden="true">
-      <span class="music-decoration-circle"></span>
-    </section>
-  </div>
+        <section class="music-end" aria-hidden="true">
+            <span class="music-decoration-circle"></span>
+        </section>
+    </div>
 </Main>

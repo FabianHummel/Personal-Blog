@@ -1,30 +1,29 @@
 ---
-import Main from '../layouts/main.astro';
-import Featured from '../components/projects/featured.astro';
-import Project from '../components/projects/project.astro';
-import TypedText from '../components/shared/typed-text.astro';
-import { projectItems } from '../data/projects';
-import '../styles/projects.css';
+import Main from "../layouts/main.astro";
+import Featured from "../components/projects/featured.astro";
+import Project from "../components/projects/project.astro";
+import Hero from "../components/shared/hero.astro";
+import "../styles/hero.css";
+import { projectItems } from "../data/projects";
+import "../styles/projects.css";
 ---
 
 <Main>
-  <div id="projects-page">
-    <Featured />
+    <div id="projects-page">
+        <Featured />
 
-    <section class="projects-intro">
-      <h1 class="projects-title"><TypedText text="My personal projects" /></h1>
-      <p class="projects-subtitle">A list of projects I created over the last couple of years.</p>
+        <Hero
+            title="My personal projects"
+            subtitle="A list of projects I created over the last couple of years."
+        />
 
-      <span class="styling projects-intro-line"></span>
-      <span class="styling projects-intro-label">0.1 Projects</span>
-      <span class="styling projects-intro-circle"></span>
-    </section>
+        {projectItems.map((project, index) => (
+            <Project project={project} index={index} />
+        ))}
 
-    {projectItems.map((project, index) => <Project project={project} index={index} />)}
-
-    <section class="projects-end" aria-hidden="true">
-      <span class="styling projects-end-line"></span>
-      <span class="styling projects-end-circle"></span>
-    </section>
-  </div>
+        <section class="projects-end" aria-hidden="true">
+            <span class="styling projects-end-line"></span>
+            <span class="styling projects-end-circle"></span>
+        </section>
+    </div>
 </Main>

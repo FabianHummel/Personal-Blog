@@ -1,0 +1,26 @@
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 13rem 1.25rem 9rem;
+    font-family: var(--font-spectral);
+    font-size: 1.5rem;
+    line-height: 1.55;
+}
+
+.hero-title,
+.hero-subtitle {
+    padding-inline: 1.25rem;
+    text-align: center;
+}
+
+.hero-subtitle {
+    max-width: 32rem;
+}
+
+.hero-subtitle i {
+    line-height: 1rem;
+}

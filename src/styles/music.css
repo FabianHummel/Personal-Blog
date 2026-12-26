@@ -1,39 +1,3 @@
-#music-page {
-    color: var(--black);
-    font-family: var(--font-spectral);
-    font-size: 1.5rem;
-    line-height: 1.55;
-}
-
-#music-page h1,
-#music-page h2,
-#music-page h3 {
-    font-family: var(--font-main);
-    font-weight: normal;
-    line-height: 1.25;
-    text-transform: lowercase;
-}
-
-.music-hero {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    padding: 13rem 1rem 9rem;
-    text-align: center;
-}
-
-.music-hero-title {
-    font-size: 2.3rem;
-}
-
-.music-hero-subtitle {
-    padding-inline: 1.25rem;
-    text-align: center;
-}
-
 .music-chapter {
     position: relative;
     display: grid;
@@ -236,19 +200,6 @@
 }
 
 @media (max-width: 639px) {
-    .music-hero {
-        padding-block: 8rem 6rem;
-    }
-
-    .music-hero-title,
-    .music-chapter h2 {
-        font-size: 1.9rem;
-    }
-
-    .music-hero-subtitle {
-        font-size: 1.25rem;
-    }
-
     .music-track-controls {
         gap: 1.5rem;
     }
