@@ -1,16 +1,19 @@
 ---
-import TypedText from '../shared/typed-text.astro';
-import { homeBackgroundPlaylist } from '../../data/home-background-playlist';
+import TypedText from "../shared/typed-text.astro";
+import DecorationArrow from "../shared/decoration-arrow.astro";
+import { homeBackgroundPlaylist } from "../../data/home-background-playlist";
 
 const sceneDuration = 10;
 const transitionDuration = 1.5;
 const cycleDuration = homeBackgroundPlaylist.length * sceneDuration;
-const visibleUntil = ((sceneDuration - transitionDuration) / cycleDuration) * 100;
+const visibleUntil =
+    ((sceneDuration - transitionDuration) / cycleDuration) * 100;
 const fadeOutAt = (sceneDuration / cycleDuration) * 100;
 const fadeInAt = ((cycleDuration - transitionDuration) / cycleDuration) * 100;
-const sceneCycleKeyframes = homeBackgroundPlaylist.length === 1
-  ? '@keyframes background-scene-cycle { from, to { opacity: 1; } }'
-  : `@keyframes background-scene-cycle {
+const sceneCycleKeyframes =
+    homeBackgroundPlaylist.length === 1
+        ? "@keyframes background-scene-cycle { from, to { opacity: 1; } }"
+        : `@keyframes background-scene-cycle {
       0%, ${visibleUntil}% { opacity: 1; }
       ${fadeOutAt}%, ${fadeInAt}% { opacity: 0; }
       100% { opacity: 1; }
@@ -20,45 +23,56 @@ const sceneCycleKeyframes = homeBackgroundPlaylist.length === 1
 <style is:global set:html={sceneCycleKeyframes}></style>
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-background" aria-hidden="true">
-    {homeBackgroundPlaylist.map((sceneId, index) => (
-      <div
-        class="background-scene"
-        data-scene-id={sceneId}
-        style={`--scene-cycle-duration: ${cycleDuration}s; background-image: url('/img/home/backgrounds/${sceneId}-subject.webp'), url('/img/home/backgrounds/${sceneId}-background.webp'); animation-delay: ${-index * sceneDuration}s, ${-index * 2}s;`}
-      ></div>
-    ))}
-    <canvas class="background-canvas"></canvas>
-  </div>
+    <div class="hero-background" aria-hidden="true">
+        {homeBackgroundPlaylist.map((sceneId, index) => (
+            <div
+                class="background-scene"
+                data-scene-id={sceneId}
+                style={`--scene-cycle-duration: ${cycleDuration}s; background-image: url('/img/home/backgrounds/${sceneId}-subject.webp'), url('/img/home/backgrounds/${sceneId}-background.webp'); animation-delay: ${-index * sceneDuration}s, ${-index * 2}s;`}
+            ></div>
+        ))}
+        <canvas class="background-canvas"></canvas>
+    </div>
 
-  <h1 id="hero-title" class="hero-title hero-title--primary">
-    <TypedText text="Hello visitor!" />
-  </h1>
-  <h1 class="hero-title hero-title--secondary">
-    <TypedText text="This is my blog" offset={1.4} />
-  </h1>
-  <div class="hero-spacer"></div>
-  <h1 class="hero-prompt hero-prompt--first">Scroll down to learn</h1>
-  <h1 class="hero-prompt">more about me!</h1>
-  <a class="hero-scroll-button" href="#about-me" aria-label="Scroll down">
-    <svg viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg">
-      <title>Scroll down...</title>
-      <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-    </svg>
-  </a>
+    <h1 id="hero-title" class="hero-title hero-title--primary">
+        <TypedText text="Hello visitor!" delay={60} />
+    </h1>
+    <h1 class="hero-title hero-title--secondary">
+        <TypedText text="This is my blog" offset={1.2} delay={50} />
+    </h1>
+    <div class="hero-spacer"></div>
+    <h1 class="hero-prompt hero-prompt--first">Scroll down to learn</h1>
+    <h1 class="hero-prompt">more about me!</h1>
+    <a class="hero-scroll-button" href="#about-me" aria-label="Scroll down">
+        <svg viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg">
+            <title>Scroll down...</title>
+            <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
+        </svg>
+    </a>
 
-  <div class="hero-decoration" aria-hidden="true">
-    <span class="decoration-label decoration-label--bottom">0.1 Welcome</span>
-    <span class="decoration-vertical decoration-vertical--hero"></span>
-    <svg class="decoration-dashed-line decoration-dashed-line--hero" width="4" height="100" viewBox="0 0 4 100">
-      <title>Line (design)</title>
-      <line x1="0" y1="0" x2="0" y2="100" stroke-width="8" stroke-dasharray="8 8" />
-    </svg>
-    <span class="decoration-circle decoration-circle--hero-top"></span>
-    <span class="decoration-circle decoration-circle--hero-bottom"></span>
-    <svg class="decoration-arrow decoration-arrow--hero" viewBox="0 0 5 6" xmlns="http://www.w3.org/2000/svg">
-      <title>Down-pointing arrow (design)</title>
-      <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
-    </svg>
-  </div>
+    <div class="hero-decoration" aria-hidden="true">
+        <span class="decoration-label decoration-label--bottom">
+            0.1 Welcome
+        </span>
+        <span class="decoration-vertical decoration-vertical--hero"></span>
+        <svg
+            class="decoration-dashed-line decoration-dashed-line--hero"
+            width="4"
+            height="100"
+            viewBox="0 0 4 100"
+        >
+            <title>Line (design)</title>
+            <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="100"
+                stroke-width="8"
+                stroke-dasharray="8 8"
+            />
+        </svg>
+        <span class="decoration-circle decoration-circle--hero-top"></span>
+        <span class="decoration-circle decoration-circle--hero-bottom"></span>
+        <DecorationArrow class="decoration-arrow--hero" />
+    </div>
 </section>

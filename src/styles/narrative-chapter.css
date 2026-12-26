@@ -1,0 +1,47 @@
+.narrative-chapter__heading {
+    grid-row: 1;
+}
+
+.narrative-chapter__title {
+    width: fit-content;
+    max-width: 100%;
+    font-size: 2.3rem;
+}
+
+.narrative-chapter__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    grid-row: 2;
+}
+
+.narrative-chapter__copy p {
+    text-align: justify;
+}
+
+@media (min-width: 768px) {
+    .narrative-chapter {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        row-gap: 0;
+    }
+
+    .narrative-chapter__copy p {
+        text-align: left;
+    }
+
+    .narrative-chapter--flipped {
+        grid-template-columns: 1fr auto;
+    }
+
+    .narrative-chapter--flipped .narrative-chapter__heading,
+    .narrative-chapter--flipped .narrative-chapter__copy {
+        grid-column: 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .narrative-chapter {
+        grid-template-rows: 6rem auto;
+    }
+}

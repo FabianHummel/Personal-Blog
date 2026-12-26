@@ -1,0 +1,30 @@
+---
+import PixelImage from '../pixel-image.astro';
+
+interface Props {
+  action: 'master-volume' | 'track-volume';
+  label: string;
+  track?: string;
+  master?: boolean;
+}
+
+const { action, label, track, master = false } = Astro.props;
+---
+
+<div class:list={['music-volume-slider', { 'music-volume-slider--master': master }]}>
+  <input
+    class="music-range"
+    type="range"
+    disabled
+    min="0"
+    max="1"
+    step="0.05"
+    value="0.33"
+    data-music-action={action}
+    data-track={track}
+    aria-label={label}
+  />
+  <span class="music-volume-knob" aria-hidden="true">
+    <PixelImage src="/img/music/knob.png" darkSrc="/img/music/knob-dark.png" w={5} h={5} scale={3} alt="" />
+  </span>
+</div>

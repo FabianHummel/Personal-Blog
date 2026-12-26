@@ -21,7 +21,7 @@ const binary = Array.from({ length: 10 }, (_, digit) =>
 ).join('');
 ---
 
-<section id={project.id} class="project-section">
+<section id={project.id} class="content-section content-section--grid project-section">
   <div class="project-header">
     <img
       class:list={['project-logo', { 'light-only': Boolean(project.darkLogo) }]}

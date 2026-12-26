@@ -21,11 +21,10 @@ const imageAlt = (src: string) => {
 };
 ---
 
-<section id={id} class="gallery-section">
+<section id={id} class="content-section content-section--grid gallery-section">
   <SectionDecoration
     label={label}
     labelTop="2.5rem"
-    centerLabel={false}
     circles={circles.map((top) => `${top}%`)}
     lines={lines.map(({ top, height }) => ({ top: `${top}%`, height }))}
     arrows={arrows.map((top) => `${top}%`)}

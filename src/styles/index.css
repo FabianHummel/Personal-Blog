@@ -260,35 +260,8 @@ html {
     display: none;
 }
 
-.chapter {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
-    margin-top: 4rem;
-    padding: 2.5rem 1.5rem;
-    scroll-margin-top: var(--navbar-height);
-}
-
-.chapter-heading {
-    grid-row: 1;
-}
-
-.chapter-title {
-    width: fit-content;
-    max-width: 100%;
+#home-page .narrative-chapter__title {
     font-size: 2.3rem !important;
-}
-
-.chapter-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-    grid-row: 2;
-}
-
-.chapter-copy p {
-    text-align: justify;
 }
 
 .chapter-graphic {
@@ -509,12 +482,6 @@ html {
     }
 }
 
-@keyframes svg-line-scroll {
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
 @keyframes eye {
 
     0%,
@@ -605,23 +572,6 @@ html {
         padding-left: 6rem;
     }
 
-    .chapter {
-        grid-template-columns: auto 1fr;
-        grid-template-rows: auto auto;
-        column-gap: 5rem;
-        row-gap: 0;
-        padding-inline: 3rem;
-    }
-
-    .chapter--flipped {
-        grid-template-columns: 1fr auto;
-    }
-
-    .chapter--flipped .chapter-heading,
-    .chapter--flipped .chapter-copy {
-        grid-column: 2;
-    }
-
     .chapter-graphic {
         grid-row: 2;
     }
@@ -644,9 +594,6 @@ html {
         transform: rotate(180deg);
     }
 
-    .chapter-copy p {
-        text-align: left;
-    }
 }
 
 @media (min-width: 1024px) {
@@ -695,59 +642,15 @@ html {
         --bg-size: 40%;
     }
 
-    .decoration-label {
-        position: absolute;
-        left: 1.25rem;
-        writing-mode: vertical-lr;
-        translate: -50% 0;
-        transform: rotate(180deg);
-        text-transform: lowercase;
-        white-space: nowrap;
-    }
-
     .decoration-label--bottom {
         top: auto;
         bottom: 5rem;
-    }
-
-    .decoration-vertical {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 4rem;
-        width: 0.25rem;
-        background: var(--decoration-gray);
-        translate: -50% 0;
     }
 
     .decoration-vertical--hero {
         top: auto;
         bottom: 2.5rem;
         height: 11rem;
-    }
-
-    .decoration-circle {
-        position: absolute;
-        left: 4rem;
-        width: 1rem;
-        height: 1rem;
-        border-radius: 50%;
-        background: var(--decoration-gray);
-        translate: -50% 0;
-    }
-
-    .decoration-dashed-line {
-        position: absolute;
-        left: 3rem;
-        display: block;
-        fill: none;
-        stroke: var(--decoration-gray);
-        transform: translateX(-50%);
-    }
-
-    .decoration-dashed-line line {
-        stroke-dashoffset: 16;
-        animation: svg-line-scroll 1s linear infinite;
     }
 
     .decoration-dashed-line--hero {
@@ -763,16 +666,6 @@ html {
     .decoration-circle--hero-bottom {
         top: auto;
         bottom: 2.5rem;
-    }
-
-    .decoration-arrow {
-        position: absolute;
-        left: 5rem;
-        width: 5px;
-        height: 6px;
-        fill: var(--decoration-gray);
-        translate: -50% 0;
-        transform: scale(3);
     }
 
     .decoration-arrow--hero {
@@ -808,11 +701,6 @@ html {
 
     .more-about-circle--bottom {
         top: 11rem;
-    }
-
-    .chapter {
-        grid-template-rows: 6rem auto;
-        padding-inline: 9rem;
     }
 
     .hero-background {

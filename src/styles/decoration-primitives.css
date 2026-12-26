@@ -1,0 +1,71 @@
+.decoration-label,
+.section-decoration__label {
+    position: absolute;
+    left: 1.25rem;
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    text-transform: lowercase;
+    white-space: nowrap;
+}
+
+.decoration-vertical,
+.section-decoration__vertical {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4rem;
+    width: 0.25rem;
+    background: var(--decoration-gray);
+    translate: -50% 0;
+}
+
+.decoration-circle,
+.section-decoration__circle,
+.section-end__circle {
+    position: absolute;
+    left: 4rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--decoration-gray);
+    translate: -50% 0;
+}
+
+.decoration-dashed-line,
+.section-decoration__dashed-line {
+    position: absolute;
+    left: 3rem;
+    fill: none;
+    stroke: var(--decoration-gray);
+    transform: translateX(-50%);
+}
+
+.decoration-dashed-line line,
+.section-decoration__dashed-line line {
+    stroke-dashoffset: 16;
+    animation: section-line-scroll 1s linear infinite;
+}
+
+.decoration-arrow-shape {
+    position: absolute;
+    left: 5rem;
+    width: 5px;
+    height: 6px;
+    fill: var(--decoration-gray);
+    stroke: none;
+    translate: -50% 0;
+    transform: scale(3);
+}
+
+@keyframes section-line-scroll {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .decoration-dashed-line line,
+    .section-decoration__dashed-line line {
+        animation: none;
+    }
+}

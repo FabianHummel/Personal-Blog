@@ -1,6 +1,5 @@
 ---
-import TypedText from '../shared/typed-text.astro';
-import SectionDecoration from '../shared/section-decoration.astro';
+import NarrativeChapter from '../shared/narrative-chapter.astro';
 
 type DecorationName = 'about' | 'school' | 'employment';
 
@@ -47,21 +46,16 @@ const decorations = {
 const ornament = decorations[decoration];
 ---
 
-<section class:list={['chapter', { 'chapter--flipped': flipped }]} id={id} aria-labelledby={`${id}-title`}>
-  <div class="chapter-heading">
-    <h2 id={`${id}-title`} class="chapter-title">
-      <TypedText text={title} onIntersect />
-    </h2>
-  </div>
-  <div class="chapter-copy">
-    <slot />
-  </div>
-  <slot name="graphic" />
-  <SectionDecoration
-    label={ornament.label}
-    labelTop={ornament.labelTop}
-    circles={ornament.circles}
-    lines={ornament.lines}
-    arrows={ornament.arrows}
-  />
-</section>
+<NarrativeChapter
+  id={id}
+  title={title}
+  label={ornament.label}
+  labelTop={ornament.labelTop}
+  circles={ornament.circles}
+  lines={ornament.lines}
+  arrows={ornament.arrows}
+  class={flipped ? 'chapter chapter--flipped' : 'chapter'}
+>
+  <slot />
+  <slot name="graphic" slot="graphic" />
+</NarrativeChapter>

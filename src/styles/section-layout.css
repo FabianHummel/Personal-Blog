@@ -1,0 +1,29 @@
+.content-section {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.5rem 1.5rem;
+}
+
+.content-section--narrative {
+    gap: 2.5rem;
+    margin-top: 4rem;
+    scroll-margin-top: var(--navbar-height);
+}
+
+.content-section--grid {
+    grid-template-rows: auto auto;
+}
+
+@media (min-width: 768px) {
+    .content-section {
+        column-gap: 5rem;
+        padding-inline: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .content-section {
+        padding-inline: 9rem;
+    }
+}

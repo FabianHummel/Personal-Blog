@@ -1,6 +1,5 @@
 ---
-import TypedText from '../shared/typed-text.astro';
-import SectionDecoration from '../shared/section-decoration.astro';
+import NarrativeChapter from '../shared/narrative-chapter.astro';
 
 interface Props {
   id: string;
@@ -14,18 +13,15 @@ interface Props {
 const { id, title, label, circles, lines, arrows } = Astro.props;
 ---
 
-<section class="music-chapter" id={id} aria-labelledby={`${id}-title`}>
-  <div class="music-chapter-heading">
-    <h2 id={`${id}-title`}><TypedText text={title} onIntersect /></h2>
-  </div>
-  <div class="music-chapter-copy">
-    <slot />
-  </div>
-  <SectionDecoration
-    label={label}
-    circles={circles}
-    lines={lines}
-    arrows={arrows}
-    endpoints
-  />
-</section>
+<NarrativeChapter
+  id={id}
+  title={title}
+  label={label}
+  circles={circles}
+  lines={lines}
+  arrows={arrows}
+  class="music-chapter"
+  endpoints
+>
+  <slot />
+</NarrativeChapter>

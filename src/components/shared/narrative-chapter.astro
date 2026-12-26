@@ -1,0 +1,60 @@
+---
+import TypedText from './typed-text.astro';
+import SectionDecoration from './section-decoration.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  label: string;
+  labelTop?: string;
+  circles: string[];
+  lines: { top: string; height: number }[];
+  arrows: string[];
+  flipped?: boolean;
+  endpoints?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  title,
+  label,
+  labelTop,
+  circles,
+  lines,
+  arrows,
+  flipped = false,
+  endpoints = false,
+  class: className,
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    'content-section',
+    'content-section--narrative',
+    'narrative-chapter',
+    className,
+    { 'narrative-chapter--flipped': flipped },
+  ]}
+  id={id}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="narrative-chapter__heading">
+    <h2 id={`${id}-title`} class="narrative-chapter__title">
+      <TypedText text={title} onIntersect />
+    </h2>
+  </div>
+  <div class="narrative-chapter__copy">
+    <slot />
+  </div>
+  <slot name="graphic" />
+  <SectionDecoration
+    label={label}
+    labelTop={labelTop}
+    circles={circles}
+    lines={lines}
+    arrows={arrows}
+    endpoints={endpoints}
+  />
+</section>

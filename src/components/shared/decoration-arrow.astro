@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className, style } = Astro.props;
+---
+
+<svg
+  class:list={['decoration-arrow-shape', className]}
+  viewBox="0 0 5 6"
+  xmlns="http://www.w3.org/2000/svg"
+  style={style}
+  aria-hidden="true"
+>
+  <polygon points="5 3 5 4 4 4 4 5 3 5 3 6 2 6 2 5 1 5 1 4 0 4 0 3 2 3 2 0 3 0 3 3 5 3" />
+</svg>

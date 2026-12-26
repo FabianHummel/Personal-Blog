@@ -1,10 +1,3 @@
-.gallery-section {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    padding: 2.5rem 1.5rem;
-}
 .gallery-description {
     display: flex;
     flex-direction: column;
@@ -137,22 +130,12 @@ body:has(.gallery-lightbox:target) {
     overflow: hidden;
 }
 
-@media (min-width: 768px) {
-    .gallery-section {
-        column-gap: 5rem;
-        padding-inline: 3rem;
-    }
-}
-
 @media (min-width: 1024px) {
 
     .gallery-intro-line {
         display: block;
     }
 
-    .gallery-section {
-        padding-inline: 9rem;
-    }
 }
 
 @media (min-width: 640px) {
