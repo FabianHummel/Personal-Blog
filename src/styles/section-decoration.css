@@ -81,16 +81,12 @@
     height: 5rem;
 }
 
-.section-end--desktop-only .section-end__line,
-.section-end--desktop-only .section-end__circle {
-    display: none;
-}
-
 .section-end__line,
 .section-end__circle {
     position: absolute;
     top: 0;
     left: 4rem;
+    display: none;
     background: var(--decoration-gray);
     translate: -50% 0;
 }
@@ -114,8 +110,8 @@
 
 @media (min-width: 1024px) {
     .section-decoration,
-    .section-end--desktop-only .section-end__line,
-    .section-end--desktop-only .section-end__circle {
+    .section-end__line,
+    .section-end__circle {
         display: block;
     }
 }
